@@ -570,6 +570,11 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
 .ig-btn .ico{width:20px;height:20px}
 .ig-later{display:block;margin:10px auto 0;border:0;background:none;color:var(--muted);font-weight:700;font-size:13px;cursor:pointer}
 @media (max-width:640px){.ig-pop{left:16px;bottom:16px;padding:18px}.ig-shots{margin:12px 0 10px}.ig-pop h3{font-size:19px}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-error{grid-column:1/-1;color:var(--magenta);font-weight:700;font-size:14px;min-height:0}
+.form-error:empty{display:none}
+.form-error a{text-decoration:underline}
+#formBtn[disabled]{opacity:.7;cursor:wait}
 </style>
 </head>
 <body>
@@ -859,7 +864,7 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
    <div class="thanks" id="thanks">
     <div class="ok"><svg class="ico"><use href="#i-check"/></svg></div>
     <h3>¡Gracias por tu solicitud!</h3>
-    <p>Un asesor de Magenta POP te contactará en menos de 24 horas hábiles. Si prefieres acelerar, envíanos tu solicitud por WhatsApp.</p>
+    <p>Recibimos tu solicitud y un asesor de Magenta POP te contactará en menos de 24 horas hábiles. Si prefieres acelerar, envíanos también tu solicitud por WhatsApp.</p>
     <a href="#" id="thanksWa" target="_blank" rel="noopener" class="btn btn-mag">Enviar también por WhatsApp</a>
    </div>
    <div id="formWrap">
@@ -880,7 +885,9 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
       <div class="quote-items" id="quoteItems"></div>
      </div>
      <div class="field full"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" rows="3" placeholder="Cuéntanos sobre tu campaña, colores de marca, ideas..."></textarea></div>
-     <button type="submit" class="btn btn-mag">Solicitar cotización <svg class="ico"><use href="#i-arrow"/></svg></button>
+     <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+     <p class="form-error" id="formError" role="alert"></p>
+     <button type="submit" class="btn btn-mag" id="formBtn">Solicitar cotización <svg class="ico"><use href="#i-arrow"/></svg></button>
     </form>
    </div>
   </div>
@@ -1014,6 +1021,7 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
 <script>
 (function () {
   var WA = '573108114923';
+  var W3F_KEY = 'dfe75412-8b91-4d26-9806-95712122fae1'; // Web3Forms: envía el formulario al correo
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
@@ -1248,8 +1256,25 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
       (quote.length ? '\nProductos: ' + quote.join(', ') : '') +
       (d.get('mensaje') ? '\nMensaje: ' + d.get('mensaje') : '');
     $('#thanksWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
-    $('#formWrap').style.display = 'none';
-    $('#thanks').style.display = 'flex';
+    var btn = $('#formBtn'), err = $('#formError'), label = btn.innerHTML;
+    err.textContent = ''; btn.disabled = true; btn.textContent = 'Enviando...';
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: W3F_KEY,
+        subject: 'Nueva cotización web: ' + d.get('nombre') + (d.get('empresa') ? ' (' + d.get('empresa') + ')' : ''),
+        from_name: 'Página web Magenta POP',
+        replyto: d.get('correo'),
+        botcheck: d.get('botcheck') ? true : '',
+        'Nombre': d.get('nombre'), 'Empresa': d.get('empresa') || '-', 'Correo': d.get('correo'), 'Teléfono': d.get('telefono') || '-',
+        '¿Qué necesita?': d.get('servicio'), 'Cantidad': d.get('cantidad'), 'Fecha deseada': d.get('fecha') || '-',
+        'Productos': quote.length ? quote.join(', ') : '-', 'Mensaje': d.get('mensaje') || '-'
+      })
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.success) throw new Error(j.message || 'error'); }); })
+      .then(function () { form.reset(); $('#formWrap').style.display = 'none'; $('#thanks').style.display = 'flex'; })
+      .catch(function () { err.innerHTML = 'No pudimos enviar el formulario. Intenta de nuevo o <a href="' + $('#thanksWa').href + '" target="_blank" rel="noopener">envíalo por WhatsApp</a>.'; })
+      .then(function () { btn.disabled = false; btn.innerHTML = label; });
   });
 
   /* ----- WhatsApp ----- */
