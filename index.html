@@ -24,7 +24,7 @@
 *{box-sizing:border-box}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;overflow-x:clip;font-family:'Rubik',system-ui,sans-serif;color:var(--ink);background:var(--cream);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3,h4{margin:0;line-height:1.02;font-weight:900;letter-spacing:-.01em}
+h1,h2,h3,h4{margin:0;line-height:1.02;font-weight:900}
 p{margin:0}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -46,7 +46,7 @@ img,svg{display:block;max-width:100%}
 .btn-purple{background:var(--purple);color:#fff;box-shadow:0 5px 0 var(--purple-dk)}
 .btn-purple:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--purple-dk)}
 
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--magenta)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;text-transform:uppercase;color:var(--magenta)}
 .eyebrow::before{content:"";width:22px;height:4px;border-radius:4px;background:currentColor}
 .h-section{font-size:clamp(36px,5vw,64px);text-transform:uppercase}
 .h-section em{font-style:normal;color:var(--magenta)}
@@ -80,7 +80,7 @@ section{position:relative}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:620px}
 .hero-copy{display:flex;flex-direction:column;gap:26px;position:relative;z-index:2}
 .tag{display:inline-flex;align-items:center;gap:10px;width:fit-content;font-size:13px;font-weight:700;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}
-.tag b{background:var(--magenta);border-radius:999px;padding:4px 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.tag b{background:var(--magenta);border-radius:999px;padding:4px 10px;font-size:11px;text-transform:uppercase}
 .hero h1{font-size:clamp(46px,6.4vw,94px);text-transform:uppercase;line-height:.9;transform:rotate(-3deg);transform-origin:left center}
 .hero h1 span{display:block}
 .hero h1 .hl{display:inline-block;color:#fff;background:var(--magenta);padding:0 .14em .02em;border-radius:.12em;box-shadow:.06em .06em 0 var(--purple-xdk);margin:.04em 0;white-space:nowrap}
@@ -97,7 +97,7 @@ section{position:relative}
 .blob.b1{width:470px;height:470px;right:-20px;top:50px;box-shadow:0 0 0 18px rgba(255,0,104,.18),0 0 0 40px rgba(255,0,104,.08)}
 .blob.b2{width:120px;height:120px;left:6%;bottom:40px;background:transparent;border:14px solid var(--pink);opacity:.8}
 .hero-logo{position:absolute;width:390px;right:50px;top:60px;transform:rotate(-6deg);filter:drop-shadow(14px 18px 0 rgba(34,8,45,.45));z-index:2}
-.sticker{position:absolute;z-index:3;background:#fff;color:var(--purple);border-radius:20px;padding:14px;box-shadow:5px 5px 0 var(--purple-xdk);display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.02em;will-change:transform}
+.sticker{position:absolute;z-index:3;background:#fff;color:var(--purple);border-radius:20px;padding:14px;box-shadow:5px 5px 0 var(--purple-xdk);display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px;text-transform:uppercase;will-change:transform}
 .sticker .ico{width:42px;height:42px;color:var(--magenta)}
 .sticker.s-round{border-radius:50%;width:96px;height:96px;justify-content:center;padding:0}
 .sticker.s-round .ico{width:50px;height:50px}
@@ -178,10 +178,10 @@ section{position:relative}
 .product:hover .p-media .ico{transform:rotate(-8deg) scale(1.1)}
 .p-media::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.14)}
 .v-mag{background:var(--magenta)}.v-pur{background:var(--purple)}.v-dk{background:var(--purple-xdk)}.v-pink{background:var(--pink)}
-.p-media .p-cat{position:absolute;left:14px;top:14px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:rgba(255,255,255,.95);color:var(--purple);padding:5px 10px;border-radius:999px}
+.p-media .p-cat{position:absolute;left:14px;top:14px;font-size:11px;font-weight:800;text-transform:uppercase;background:rgba(255,255,255,.95);color:var(--purple);padding:5px 10px;border-radius:999px}
 .p-media .photo-note{position:absolute;right:12px;bottom:10px;font-size:10px;color:rgba(255,255,255,.7);font-weight:600}
 .p-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.p-body h3{font-size:17px;font-weight:800;line-height:1.2;letter-spacing:0}
+.p-body h3{font-size:17px;font-weight:800;line-height:1.2}
 .p-techs{display:flex;flex-wrap:wrap;gap:6px}
 .p-techs span{font-size:11.5px;font-weight:700;color:var(--purple);background:var(--lav);padding:4px 9px;border-radius:999px}
 .add-btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:14px;border:2px solid var(--purple);color:var(--purple);font-weight:800;font-size:14px;transition:all .2s ease}
@@ -227,7 +227,7 @@ section{position:relative}
 .kit .ico{width:60px;height:60px}
 .kit h3{font-size:26px;text-transform:uppercase;margin-bottom:10px}
 .kit p{font-size:14px;opacity:.88}
-.kit .kit-items{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-top:14px;opacity:.75}
+.kit .kit-items{font-size:12px;font-weight:700;text-transform:uppercase;margin-top:14px;opacity:.75}
 
 /* ---------- Por qué ---------- */
 
@@ -241,21 +241,10 @@ section{position:relative}
 .step:hover .dot{transform:scale(1.08) rotate(-8deg);background:var(--magenta);color:#fff}
 .step h3{font-size:22px;text-transform:uppercase}
 .step p{color:#E2CFEA;font-size:15px}
-.step .time{display:inline-block;width:fit-content;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:var(--magenta);padding:5px 12px;border-radius:999px}
+.step .time{display:inline-block;width:fit-content;font-size:12px;font-weight:800;text-transform:uppercase;background:var(--magenta);padding:5px 12px;border-radius:999px}
 
 /* ---------- Testimonios ---------- */
 
-/* ---------- FAQ ---------- */
-.faq{padding:40px 0 120px}
-.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
-.faq-list{display:flex;flex-direction:column;gap:12px}
-.faq-item{background:#fff;border:2px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .2s ease}
-.faq-item[open]{border-color:var(--purple)}
-.faq-item summary{list-style:none;cursor:pointer;padding:22px 24px;font-weight:800;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary i{flex:0 0 32px;height:32px;border-radius:50%;background:var(--lav);color:var(--purple);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:22px;font-weight:700;transition:transform .25s ease,background .25s ease,color .25s ease}
-.faq-item[open] summary i{transform:rotate(45deg);background:var(--magenta);color:#fff}
-.faq-item .ans{padding:0 24px 22px;color:var(--muted)}
 
 /* ---------- CTA catálogo ---------- */
 .cta-band{padding:0 0 110px}
@@ -279,7 +268,7 @@ section{position:relative}
 a.c-row:hover{background:rgba(255,255,255,.12)}
 .c-row .ci{width:48px;height:48px;border-radius:14px;background:var(--magenta);display:flex;align-items:center;justify-content:center;flex:0 0 48px}
 .c-row .ci .ico{width:24px;height:24px}
-.c-row small{display:block;font-size:12px;color:#B9A2C6;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.c-row small{display:block;font-size:12px;color:#B9A2C6;text-transform:uppercase;font-weight:700}
 .c-row b{font-size:16px}
 .form-card{background:#fff;color:var(--ink);border-radius:30px;padding:40px;box-shadow:12px 12px 0 var(--magenta)}
 .form-card h3{font-size:28px;text-transform:uppercase;margin-bottom:6px}
@@ -310,10 +299,10 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
 .footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.1)}
 .footer-brand img{width:120px;margin-bottom:18px}
 .footer-brand p{max-width:300px;font-size:15px}
-.footer h4{color:#fff;font-size:14px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:18px;font-weight:800}
+.footer h4{color:#fff;font-size:14px;text-transform:uppercase;margin-bottom:18px;font-weight:800}
 .footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:15px}
 .footer ul a:hover{color:var(--pink)}
-.footer-giant{font-size:clamp(50px,11.4vw,150px);font-weight:900;text-transform:uppercase;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.12);white-space:nowrap;margin:40px 0 10px;letter-spacing:-.02em}
+.footer-giant{font-size:clamp(50px,11.4vw,150px);font-weight:900;text-transform:uppercase;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.12);white-space:nowrap;margin:40px 0 10px}
 .footer-giant span{color:var(--magenta);-webkit-text-stroke:0}
 .footer-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:#8C78A1}
 
@@ -342,10 +331,6 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
 .search .ico{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted)}
 .search input{width:100%;font:inherit;font-size:16px;padding:16px 18px 16px 50px;border-radius:999px;border:2.5px solid var(--purple);background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--purple)}
 .search input:focus{outline:none;border-color:var(--magenta);box-shadow:4px 4px 0 var(--magenta)}
-.eco-toggle{display:inline-flex;align-items:center;gap:8px;padding:14px 20px;border-radius:999px;background:#fff;border:2.5px solid var(--line);font-weight:800;font-size:14px;transition:all .2s ease}
-.eco-toggle .ico{width:18px;height:18px;color:#1FA463}
-.eco-toggle[aria-pressed="true"]{background:#1FA463;border-color:#1FA463;color:#fff}
-.eco-toggle[aria-pressed="true"] .ico{color:#fff}
 .filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px;scrollbar-width:thin}
 .filter{white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
 .filter i{font-style:normal;font-size:11px;font-weight:800;background:var(--lav);color:var(--purple);border-radius:999px;padding:2px 8px}
@@ -357,9 +342,7 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
 .p-media.photo img{width:100%;height:100%;object-fit:contain;padding:16px;transition:transform .4s ease}
 .product:hover .p-media.photo img{transform:scale(1.06)}
 .p-media .p-cat{background:var(--lav)}
-.eco-chip{position:absolute;right:12px;top:12px;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:#E3F7EC;color:#147A48;padding:5px 9px;border-radius:999px}
-.eco-chip .ico{width:12px;height:12px;stroke-width:5}
-.p-ref{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.p-ref{font-size:12px;font-weight:700;color:var(--muted)}
 .p-body h3{cursor:pointer}
 .p-body h3:hover{color:var(--magenta)}
 .p-actions{margin-top:auto;display:flex;gap:8px}
@@ -380,12 +363,12 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
 .modal-info p{color:var(--muted)}
 .spec{display:grid;gap:10px;margin-top:4px}
 .spec div{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.spec small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--magenta);margin-bottom:2px}
+.spec small{display:block;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--magenta);margin-bottom:2px}
 .spec b{font-weight:600;font-size:14.5px}
 .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .modal-actions .add-btn{flex:1 1 180px;margin:0;padding:15px}
 .modal-close{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;z-index:2}
-.cat .count{display:inline-block;margin-top:10px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--pink);transition:color .25s ease}
+.cat .count{display:inline-block;margin-top:10px;font-size:12px;font-weight:800;text-transform:uppercase;color:var(--pink);transition:color .25s ease}
 .cat:hover .count{color:#fff}
 
 /* ---------- Magenta Lab ---------- */
@@ -396,7 +379,7 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
 .lab::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(0,224,198,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,224,198,.07) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%);z-index:-1}
 .lab .eyebrow{color:var(--lab)}
 .lab-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;margin-bottom:80px}
-.lab-mark{display:flex;align-items:center;gap:14px;font-weight:900;font-size:clamp(56px,8vw,118px);line-height:.85;text-transform:uppercase;letter-spacing:-.02em;margin:18px 0 26px;flex-wrap:wrap}
+.lab-mark{display:flex;align-items:center;gap:14px;font-weight:900;font-size:clamp(56px,8vw,118px);line-height:.85;text-transform:uppercase;margin:18px 0 26px;flex-wrap:wrap}
 .lab-mark .m1{color:transparent;-webkit-text-stroke:3px #fff}
 .lab-mark .m2{background:var(--lab);color:var(--lab-bg);padding:.04em .16em .02em;border-radius:.14em;transform:rotate(-4deg);box-shadow:.07em .07em 0 #fff;display:inline-flex;align-items:center;gap:.08em}
 .lab-mark .m2 .ico{width:.62em;height:.62em;stroke-width:5}
@@ -446,13 +429,13 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
 .pack:hover{transform:translateY(-8px)}
 .pack:nth-child(2){background:var(--lab);color:var(--lab-bg)}
 .pack:nth-child(3){background:var(--magenta);color:#fff}
-.pack .tagline{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.pack .tagline{font-size:12px;font-weight:800;text-transform:uppercase;opacity:.7}
 .pack h3{font-size:30px;text-transform:uppercase;line-height:.95}
 .pack ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:8px}
 .pack li{display:flex;gap:10px;font-weight:600;font-size:15px}
 .pack li .ico{width:20px;height:20px;flex:0 0 20px;stroke-width:6}
 .pack .btn{margin-top:auto;justify-content:center}
-.pack .combo{position:absolute;right:20px;top:-14px;background:var(--ink);color:#fff;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:7px 12px;border-radius:999px}
+.pack .combo{position:absolute;right:20px;top:-14px;background:var(--ink);color:#fff;font-weight:800;font-size:11px;text-transform:uppercase;padding:7px 12px;border-radius:999px}
 
 /* ---------- Revelado ---------- */
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -481,7 +464,7 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
  .badge-spin{left:4%;top:0;width:100px;height:100px}
  .hero-stats{grid-template-columns:repeat(2,auto)}
  .services-grid,.cats-grid{grid-template-columns:1fr 1fr}
- .pop-grid,.faq-grid,.contact-grid,.cta-box{grid-template-columns:1fr}
+ .pop-grid,.contact-grid,.cta-box{grid-template-columns:1fr}
  .cta-box .pdf{display:none}
  .steps{grid-template-columns:1fr 1fr;row-gap:40px}
  .steps::before{display:none}
@@ -512,7 +495,6 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
  .modal{padding:10px}
  .modal-info{padding:26px 22px}
  .modal-info h3{font-size:24px}
- .eco-toggle{flex:1;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -521,7 +503,7 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
 
 /* clientes */
 .clients{padding:80px 0 30px}
-.clients-head p{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-align:center;margin-bottom:26px}
+.clients-head p{font-weight:800;font-size:14px;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:26px}
 .logo-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .logo-track{display:flex;gap:22px;width:max-content;animation:marquee 38s linear infinite}
 .logo-marquee:hover .logo-track{animation-play-state:paused}
@@ -568,6 +550,26 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
  .lb-prev,.lb-next{top:auto;bottom:24px;transform:none}
 }
 @media (prefers-reduced-motion:reduce){.logo-track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}.logo-track .client-logo[aria-hidden]{display:none}}
+
+/* instagram */
+.ig-grad,.ig-btn{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 40%,#d6249f 65%,#285AEB 100%)!important;color:#fff}
+.ig-pop{position:fixed;left:24px;bottom:24px;z-index:150;width:340px;max-width:calc(100vw - 32px);background:#fff;border-radius:26px;padding:22px;box-shadow:0 30px 70px rgba(34,8,45,.35),6px 6px 0 var(--magenta);opacity:0;visibility:hidden;transform:translateY(30px) scale(.96);transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.5,.5,1),visibility .35s}
+.ig-pop.open{opacity:1;visibility:visible;transform:none}
+.ig-x{position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;border:0;background:var(--lav);color:var(--purple);font-size:22px;line-height:1;cursor:pointer}
+.ig-top{display:flex;align-items:center;gap:12px;padding-right:36px}
+.ig-avatar{width:54px;height:54px;border-radius:50%;padding:3px;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 40%,#d6249f 65%,#285AEB 100%);flex:0 0 54px}
+.ig-avatar img{width:100%;height:100%;border-radius:50%;background:#fff;padding:5px;object-fit:contain}
+.ig-top b{display:block;font-size:16px;color:var(--ink)}
+.ig-top span{font-size:13px;color:var(--muted)}
+.ig-mark{width:22px;height:22px;color:#d6249f;margin-left:auto}
+.ig-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0 14px}
+.ig-shots img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.ig-pop h3{font-size:22px;text-transform:uppercase;color:var(--purple)}
+.ig-pop p{font-size:14px;color:var(--muted);margin:6px 0 16px}
+.ig-btn{width:100%;justify-content:center;box-shadow:0 8px 20px rgba(214,36,159,.35)}
+.ig-btn .ico{width:20px;height:20px}
+.ig-later{display:block;margin:10px auto 0;border:0;background:none;color:var(--muted);font-weight:700;font-size:13px;cursor:pointer}
+@media (max-width:640px){.ig-pop{left:16px;bottom:16px;padding:18px}.ig-shots{margin:12px 0 10px}.ig-pop h3{font-size:19px}}
 </style>
 </head>
 <body>
@@ -626,6 +628,7 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
   <symbol id="i-search" viewBox="0 0 64 64"><circle cx="28" cy="28" r="18"/><path d="M41 41l15 15"/></symbol>
   <symbol id="i-eye" viewBox="0 0 64 64"><path d="M4 32s10-18 28-18 28 18 28 18-10 18-28 18S4 32 4 32z"/><circle cx="32" cy="32" r="8"/></symbol>
   <symbol id="i-umbrella" viewBox="0 0 64 64"><path d="M6 32a26 26 0 0 1 52 0z"/><path d="M32 32v18a6 6 0 0 1-12 0M32 6v4"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="14"/><circle cx="32" cy="32" r="11"/><path d="M46 18h.5"/></symbol>
   <symbol id="i-award" viewBox="0 0 64 64"><circle cx="32" cy="24" r="16"/><path d="M24 38l-6 20 14-7 14 7-6-20"/><path d="M25 24l5 5 9-10"/></symbol>
  </defs>
 </svg>
@@ -640,7 +643,6 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
    <a href="#categorias">Categorías</a>
    <a href="#catalogo">Catálogo</a>
    <a href="#material-pop">Material POP</a>
-   <a href="#faq">Preguntas</a>
    <a href="#lab" class="nav-lab">Magenta Lab</a>
   </nav>
   <div class="header-cta">
@@ -656,7 +658,6 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
 <section class="hero" id="inicio">
  <div class="container hero-grid">
   <div class="hero-copy">
-   <a href="#lab" class="tag tag-lab"><b>Nuevo</b> Magenta Lab: diseño, contenido y web para tu empresa</a>
    <h1>
     <span>Tu marca,</span>
     <span><span class="hl">en las manos</span></span>
@@ -726,7 +727,7 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
     <span class="eyebrow">Lo que hacemos</span>
     <h2 class="h-section">De la idea<br>al <em>punto de venta</em></h2>
    </div>
-   <p class="lead">Un solo aliado para todo lo que lleva tu marca: elegimos el producto, diseñamos la aplicación, lo marcamos en planta y lo entregamos donde lo necesites.</p>
+   <p class="lead">Un solo aliado para todo lo que lleva tu marca: elegimos el producto, diseñamos la aplicación, lo marcamos y lo entregamos donde lo necesites.</p>
   </div>
   <div class="services-grid">
    <article class="service reveal">
@@ -808,7 +809,6 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
   </div>
   <div class="cat-toolbar reveal">
    <label class="search"><span class="sr-only">Buscar productos</span><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Busca: termo, audífonos, bolígrafo, TE-651..." autocomplete="off"></label>
-   <button class="eco-toggle" id="ecoToggle" aria-pressed="false"><svg class="ico"><use href="#i-leaf"/></svg> Solo ecológicos</button>
   </div>
   <div class="filters reveal" id="filters" role="group" aria-label="Filtrar por categoría"></div>
   <p class="result-line" id="resultLine" aria-live="polite"></p>
@@ -857,25 +857,6 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
  </div>
 </section>
 
-<!-- ============ KITS ============ -->
-<section class="kits">
- <div class="container">
-  <div class="sec-head reveal">
-   <div>
-    <span class="eyebrow" style="color:var(--pink)">Ideas por ocasión</span>
-    <h2 class="h-section" style="color:#fff">¿Para qué<br><em>lo necesitas?</em></h2>
-   </div>
-   <p class="lead">Combinamos productos en kits listos para cada momento de tu marca.</p>
-  </div>
-  <div class="kits-grid">
-   <a href="#contacto" class="kit reveal" data-kit="Kit de bienvenida"><svg class="ico"><use href="#i-users"/></svg><div><h3>Bienvenida</h3><p>Que el primer día de tu equipo se sienta especial.</p><div class="kit-items">Mug · Libreta · Bolígrafo · Morral</div></div></a>
-   <a href="#contacto" class="kit reveal d1" data-kit="Kit de lanzamiento"><svg class="ico"><use href="#i-rocket"/></svg><div><h3>Lanzamiento</h3><p>Prensa, influenciadores y aliados con tu producto en la mano.</p><div class="kit-items">Caja · Termo · Tecnología</div></div></a>
-   <a href="#contacto" class="kit reveal d2" data-kit="Kit para ferias y eventos"><svg class="ico"><use href="#i-tent"/></svg><div><h3>Ferias y eventos</h3><p>Volumen, impacto y producto que se lleva a casa.</p><div class="kit-items">Bolsa · Llavero · Gorra</div></div></a>
-   <a href="#contacto" class="kit reveal d3" data-kit="Kit de regalo corporativo"><svg class="ico"><use href="#i-gift"/></svg><div><h3>Fin de año</h3><p>Regalos corporativos que agradecen de verdad.</p><div class="kit-items">Set premium · Termo · Cobija</div></div></a>
-   <a href="#contacto" class="kit reveal d4" data-kit="Material POP para punto de venta"><svg class="ico"><use href="#i-store"/></svg><div><h3>Punto de venta</h3><p>Visibilidad y rotación en cada tienda.</p><div class="kit-items">Exhibidor · Hablador · Stopper</div></div></a>
-  </div>
- </div>
-</section>
 
 
 
@@ -899,26 +880,6 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
 </section>
 
 
-<!-- ============ FAQ ============ -->
-<section class="faq" id="faq">
- <div class="container faq-grid">
-  <div class="reveal">
-   <span class="eyebrow">Preguntas frecuentes</span>
-   <h2 class="h-section" style="margin:14px 0 18px">Resolvemos<br><em>tus dudas</em></h2>
-   <p class="lead">¿Tienes otra pregunta? Escríbenos por WhatsApp y un asesor te responde.</p>
-   <a href="https://wa.me/573108114923?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20sus%20productos." target="_blank" rel="noopener" class="btn btn-purple" style="margin-top:24px">Preguntar por WhatsApp</a>
-  </div>
-  <div class="faq-list reveal d1">
-   <details class="faq-item" open><summary>¿Cuál es el pedido mínimo?<i>+</i></summary><div class="ans">Depende del producto y de la técnica de marca. En la cotización te indicamos el mínimo de cada referencia y las escalas de precio por cantidad.</div></details>
-   <details class="faq-item"><summary>¿El diseño y el mockup tienen costo?<i>+</i></summary><div class="ans">No. Te enviamos la propuesta con el mockup de tu marca aplicada en menos de 48 horas, sin costo.</div></details>
-   <details class="faq-item"><summary>¿Qué técnica de marca me conviene?<i>+</i></summary><div class="ans">Depende del material, la forma del producto y el efecto que buscas. Láser para metal, sublimación para cerámica y poliéster, serigrafía o DTF para textiles, tampografía para superficies curvas. Nuestros asesores te recomiendan la mejor opción.</div></details>
-   <details class="faq-item"><summary>¿Hacen envíos a todo el país?<i>+</i></summary><div class="ans">Sí. Despachamos a todo el territorio nacional y el envío es gratis a más de 200 municipios seleccionados. También entregamos en varias sedes en un mismo pedido.</div></details>
-   <details class="faq-item"><summary>¿Cuánto tarda la producción?<i>+</i></summary><div class="ans">El tiempo depende de la cantidad, el producto y la técnica. Te damos una fecha de entrega clara desde la cotización; si tienes una fecha límite, cuéntanos para planear la producción.</div></details>
-   <details class="faq-item"><summary>¿Qué es Magenta Lab?<i>+</i></summary><div class="ans">Es nuestro servicio creativo para empresas: diseño web, redes sociales, contenido, diseño gráfico, branding, edición de video y motion graphics. Cada entrega la revisa y valida un diseñador profesional, y se puede combinar con productos marcados.</div></details>
-   <details class="faq-item"><summary>¿Puedo pedir una muestra antes de producir?<i>+</i></summary><div class="ans">Escríbenos y revisamos las opciones de muestra física según el producto y la técnica que elijas.</div></details>
-  </div>
- </div>
-</section>
 
 <!-- ============ CTA DESCARGA ============ -->
 <section class="cta-band" id="descarga">
@@ -948,7 +909,7 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
     <a class="c-row" href="https://wa.me/573108114923" target="_blank" rel="noopener"><span class="ci" style="background:#25D366"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#fff" d="M12 3C7.03 3 3 6.76 3 11.4c0 2.37 1.07 4.5 2.8 6.03L5 21l3.86-1.26A10.3 10.3 0 0 0 12 19.8c4.97 0 9-3.76 9-8.4S16.97 3 12 3z"/></svg></span><div><small>WhatsApp</small><b>+57 310 811 4923</b></div></a>
     <a class="c-row" href="tel:+573108114923"><span class="ci"><svg class="ico"><use href="#i-phone"/></svg></span><div><small>Llámanos</small><b>+57 310 811 4923</b></div></a>
     <a class="c-row" href="mailto:infomagentapop@gmail.com"><span class="ci"><svg class="ico"><use href="#i-mail"/></svg></span><div><small>Correo</small><b>infomagentapop@gmail.com</b></div></a>
-    <div class="c-row"><span class="ci" style="background:var(--purple)"><svg class="ico"><use href="#i-pin"/></svg></span><div><small>Planta</small><b>Zona Industrial, Bogotá</b></div></div>
+    <a class="c-row" href="https://www.instagram.com/majenta_pop/" target="_blank" rel="noopener"><span class="ci ig-grad"><svg class="ico"><use href="#i-ig"/></svg></span><div><small>Instagram</small><b>@majenta_pop</b></div></a>
    </div>
   </div>
   <div class="form-card reveal d1">
@@ -988,7 +949,7 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
  <div class="container">
   <div class="lab-hero">
    <div class="reveal">
-    <span class="eyebrow">Nuevo servicio para empresas</span>
+    <span class="eyebrow">Servicio para empresas</span>
     <div class="lab-mark" aria-label="Magenta Lab"><span class="m1">Magenta</span><span class="m2"><svg class="ico"><use href="#i-flask"/></svg>Lab</span></div>
     <h2>Tu marca también<br>vive en <em>digital</em></h2>
     <p class="lead">El laboratorio creativo de Magenta POP. Diseñamos tu web, tus redes, tu contenido y tu identidad con el mismo cuidado con el que marcamos tus productos. Cada proyecto lo dirige y valida un profesional del diseño.</p>
@@ -1059,8 +1020,8 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
   <div class="footer-top">
    <div class="footer-brand"><img src="logo.svg" alt="Magenta POP"><p>Material POP y artículos promocionales para marcas y retail en toda Colombia.</p></div>
    <div><h4>Producto</h4><ul><li><a href="#categorias">Categorías</a></li><li><a href="#catalogo">Catálogo</a></li><li><a href="#material-pop">Material POP</a></li><li><a href="#descarga">Catálogo PDF</a></li></ul></div>
-   <div><h4>Empresa</h4><ul><li><a href="#servicios">Servicios</a></li><li><a href="#trabajos">Trabajos reales</a></li><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#faq">Preguntas frecuentes</a></li><li><a href="#lab" style="color:var(--lab)">Magenta Lab</a></li></ul></div>
-   <div><h4>Contacto</h4><ul><li><a href="mailto:infomagentapop@gmail.com">infomagentapop@gmail.com</a></li><li><a href="tel:+573108114923">+57 310 811 4923</a></li><li>Bogotá, Colombia</li></ul></div>
+   <div><h4>Empresa</h4><ul><li><a href="#servicios">Servicios</a></li><li><a href="#trabajos">Trabajos reales</a></li><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#lab" style="color:var(--lab)">Magenta Lab</a></li></ul></div>
+   <div><h4>Contacto</h4><ul><li><a href="mailto:infomagentapop@gmail.com">infomagentapop@gmail.com</a></li><li><a href="tel:+573108114923">+57 310 811 4923</a></li><li><a href="https://www.instagram.com/majenta_pop/" target="_blank" rel="noopener">Instagram @majenta_pop</a></li><li>Bogotá, Colombia</li></ul></div>
   </div>
   <div class="footer-giant" aria-hidden="true">Magenta <span>Pop</span></div>
   <div class="footer-bottom"><span>© <span id="year">2026</span> Magenta POP S.A.S. — Todos los derechos reservados.</span><span>Hecho con mucho color en Bogotá.</span></div>
@@ -1087,6 +1048,19 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
  <div class="modal-card"><button class="modal-close" aria-label="Cerrar ficha">×</button><div id="modalBody" style="display:contents"></div></div>
 </div>
 
+<div class="ig-pop" id="igPop" role="dialog" aria-modal="false" aria-labelledby="igTitle" aria-hidden="true">
+ <button class="ig-x" id="igClose" aria-label="Cerrar">×</button>
+ <div class="ig-top">
+  <div class="ig-avatar"><img src="logo.svg" alt=""></div>
+  <div><b>majenta_pop</b><span>Magenta POP</span></div>
+  <svg class="ico ig-mark" aria-hidden="true"><use href="#i-ig"/></svg>
+ </div>
+ <div class="ig-shots" aria-hidden="true"><img src="img/trabajos/t13.webp" alt=""><img src="img/trabajos/t16.webp" alt=""><img src="img/trabajos/t10.webp" alt=""></div>
+ <h3 id="igTitle">Síguenos en Instagram</h3>
+ <p>Mira nuestros trabajos, productos nuevos e ideas para tu marca antes que nadie.</p>
+ <a class="btn ig-btn" id="igFollow" href="https://www.instagram.com/majenta_pop/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-ig"/></svg> Seguir a @majenta_pop</a>
+ <button class="ig-later" id="igLater">Ahora no</button>
+</div>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto del trabajo" aria-hidden="true">
  <button class="lb-btn lb-close" id="lbClose" aria-label="Cerrar">×</button>
  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Foto anterior">‹</button>
@@ -1153,7 +1127,7 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
   });
 
   /* ----- Catálogo ----- */
-  var grid = $('#products'), PAGE = 24, shown = PAGE, state = { cat: 'todos', q: '', eco: false };
+  var grid = $('#products'), PAGE = 24, shown = PAGE, state = { cat: 'todos', q: '' };
   function norm(t) { return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   var SYN = { mug: 'termo vaso taza', botilito: 'botella termo termica', botella: 'botilito termo', pila: 'power bank powerbank bateria cargador', speaker: 'parlante bafle altavoz', 'audifonos': 'auriculares audifono', morral: 'mochila maleta maletin', bolsa: 'tula', organizador: 'estuche', paraguas: 'sombrilla', boligrafo: 'lapicero esfero', roller: 'lapicero esfero boligrafo', reloj: 'smartwatch', cargador: 'power bank', rastreador: 'localizador airtag', llavero: 'llaveros' };
   PRODUCTS.forEach(function (p) {
@@ -1169,7 +1143,7 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
   $('#filters').innerHTML = '<button class="filter active" data-filter="todos">Todos <i>' + PRODUCTS.length + '</i></button>' + CATS.map(function (c) { return '<button class="filter" data-filter="' + c.id + '">' + esc(c.name) + ' <i>' + catCount(c.id) + '</i></button>'; }).join('');
   function card(p) {
     return '<article class="product fade-swap" data-id="' + p.id + '">' +
-      '<div class="p-media photo" data-open="' + p.id + '"><span class="p-cat">' + esc(CATNAME[p.c] || '') + '</span>' + (p.e ? '<span class="eco-chip"><svg class="ico"><use href="#i-leaf"/></svg>Eco</span>' : '') + '<img src="' + p.i + '" alt="' + esc(p.n) + '" loading="lazy" width="400" height="330"></div>' +
+      '<div class="p-media photo" data-open="' + p.id + '"><span class="p-cat">' + esc(CATNAME[p.c] || '') + '</span>' + '<img src="' + p.i + '" alt="' + esc(p.n) + '" loading="lazy" width="400" height="330"></div>' +
       '<div class="p-body">' + (p.r ? '<span class="p-ref">REF. ' + esc(p.r) + '</span>' : '') + '<h3 data-open="' + p.id + '">' + esc(p.n) + '</h3><div class="p-techs">' + p.t.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' +
       '<div class="p-actions"><button type="button" class="view-btn" data-open="' + p.id + '" aria-label="Ver ficha de ' + esc(p.n) + '"><svg class="ico"><use href="#i-eye"/></svg></button><button type="button" class="add-btn" data-name="' + esc(p.label) + '"></button></div></div></article>';
   }
@@ -1177,14 +1151,13 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
     var q = norm(state.q).trim().split(/\s+/).filter(Boolean);
     return VIEW.filter(function (p) {
       if (state.cat !== 'todos' && p.c !== state.cat) return false;
-      if (state.eco && !p.e) return false;
       return q.every(function (w) { return p.hay.indexOf(w) > -1; });
     });
   }
   function renderGrid() {
     var list = filtered();
     grid.innerHTML = list.length ? list.slice(0, shown).map(card).join('') : '<div class="empty-state">No encontramos productos con esa búsqueda. <a href="#contacto" style="color:var(--magenta)">Cuéntanos qué buscas</a> y te lo conseguimos.</div>';
-    $('#resultLine').innerHTML = '<b>' + list.length + '</b> producto' + (list.length === 1 ? '' : 's') + (state.cat !== 'todos' ? ' en ' + esc(CATNAME[state.cat]) : '') + (state.eco ? ' · ecológicos' : '') + (state.q ? ' · “' + esc(state.q) + '”' : '');
+    $('#resultLine').innerHTML = '<b>' + list.length + '</b> producto' + (list.length === 1 ? '' : 's') + (state.cat !== 'todos' ? ' en ' + esc(CATNAME[state.cat]) : '') + (state.q ? ' · “' + esc(state.q) + '”' : '');
     var more = $('#loadMore'); var rest = list.length - shown;
     more.parentNode.style.display = rest > 0 ? '' : 'none';
     more.textContent = 'Ver más productos (' + rest + ')';
@@ -1199,7 +1172,6 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
   $('#filters').addEventListener('click', function (e) { var b = e.target.closest('.filter'); if (b) applyFilter(b.dataset.filter); });
   document.addEventListener('click', function (e) { var a = e.target.closest('[data-goto]'); if (a) applyFilter(a.dataset.goto); });
   var qT; $('#q').addEventListener('input', function (e) { clearTimeout(qT); qT = setTimeout(function () { state.q = e.target.value; shown = PAGE; renderGrid(); }, 150); });
-  $('#ecoToggle').addEventListener('click', function () { state.eco = !state.eco; this.setAttribute('aria-pressed', state.eco); shown = PAGE; renderGrid(); });
   $('#loadMore').addEventListener('click', function () { shown += PAGE; renderGrid(); });
 
   /* ----- Ficha de producto ----- */
@@ -1212,7 +1184,7 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
     if (p.k) spec += '<div><small>Área y técnica de marca</small><b>' + esc(p.k) + '</b></div>';
     var wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola Magenta POP, quiero cotizar: ' + p.label);
     $('#modalBody').innerHTML = '<div class="modal-img"><img src="' + p.i + '" alt="' + esc(p.n) + '"></div>' +
-      '<div class="modal-info"><span class="eyebrow">' + esc(CATNAME[p.c] || '') + (p.e ? ' · Ecológico' : '') + '</span>' + (p.r ? '<span class="p-ref">REF. ' + esc(p.r) + '</span>' : '') + '<h3 id="modalTitle">' + esc(p.n) + '</h3>' +
+      '<div class="modal-info"><span class="eyebrow">' + esc(CATNAME[p.c] || '') + '</span>' + (p.r ? '<span class="p-ref">REF. ' + esc(p.r) + '</span>' : '') + '<h3 id="modalTitle">' + esc(p.n) + '</h3>' +
       (p.d ? '<p>' + esc(p.d) + '</p>' : '<p>Pregúntanos por colores, medidas y opciones de marca de este producto.</p>') +
       (spec ? '<div class="spec">' + spec + '</div>' : '') +
       (p.t.length ? '<div class="p-techs">' + p.t.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
@@ -1245,6 +1217,27 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
     if (!lb.classList.contains('open')) return;
     if (e.key === 'Escape') lbClose(); else if (e.key === 'ArrowLeft') lbShow(lbI - 1); else if (e.key === 'ArrowRight') lbShow(lbI + 1);
   });
+
+
+  /* ----- Ventana de Instagram ----- */
+  (function () {
+    var pop = $('#igPop'), KEY = 'mp-ig', shown = false;
+    try { var t = +localStorage.getItem(KEY); if (t && Date.now() - t < 7 * 864e5) return; } catch (e) {}
+    function busy() { return document.querySelector('.lightbox.open, #productModal.open'); }
+    function show() {
+      if (shown) return; if (busy()) { setTimeout(show, 4000); return; }
+      shown = true; pop.classList.add('open'); pop.setAttribute('aria-hidden', 'false');
+      window.removeEventListener('scroll', onScroll);
+    }
+    function hide() { pop.classList.remove('open'); pop.setAttribute('aria-hidden', 'true'); try { localStorage.setItem(KEY, Date.now()); } catch (e) {} }
+    function onScroll() { if (scrollY > document.documentElement.scrollHeight * 0.35) show(); }
+    setTimeout(show, 15000);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    $('#igClose').addEventListener('click', hide);
+    $('#igLater').addEventListener('click', hide);
+    $('#igFollow').addEventListener('click', hide);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pop.classList.contains('open')) hide(); });
+  })();
 
   /* ----- Ticker (duplicar contenido) ----- */
   $$('[data-ticker]').forEach(function (t) { var c = t.innerHTML; t.innerHTML = c + c + c + c; });

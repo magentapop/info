@@ -18,6 +18,8 @@ const OUT = path.join(ROOT, 'catalogo-magenta-pop.pdf');
 const WA = '+57 310 811 4923';
 const WA_LINK = 'https://wa.me/573108114923';
 const MAIL = 'infomagentapop@gmail.com';
+const IG = '@majenta_pop';
+const IG_LINK = 'https://www.instagram.com/majenta_pop/';
 const PER_PAGE = 6;
 
 const CATS = [
@@ -49,13 +51,6 @@ const SERVICES = [
   ['Diseño y mockups', 'Te mostramos tu marca en cada producto antes de producir, sin costo.'],
   ['Logística nacional', 'Envío gratis a más de 200 municipios seleccionados.'],
 ];
-const KITS = [
-  ['Bienvenida', 'Mug · Libreta · Bolígrafo · Morral'],
-  ['Lanzamiento', 'Caja · Termo · Tecnología'],
-  ['Ferias y eventos', 'Bolsa · Llavero · Gorra'],
-  ['Fin de año', 'Set premium · Termo · Cobija'],
-  ['Punto de venta', 'Exhibidor · Hablador · Stopper'],
-];
 const LAB = [
   ['Diseño web', 'Landing pages, sitios corporativos y catálogos web.'],
   ['Redes sociales', 'Estrategia, parrilla mensual y diseño de piezas.'],
@@ -80,7 +75,7 @@ function card(p) {
   if (p.m) meta.push('<div><small>Medidas</small>' + esc(p.m) + '</div>');
   if (p.k) meta.push('<div><small>Área de marca</small>' + esc(p.k) + '</div>');
   return '<article class="card">' +
-    '<div class="ph"><img src="' + esc(p.i) + '" alt="">' + (p.e ? '<span class="eco">Eco</span>' : '') + '</div>' +
+    '<div class="ph"><img src="' + esc(p.i) + '" alt="">' + '</div>' +
     '<div class="body">' + (p.r ? '<span class="ref">REF. ' + esc(p.r) + '</span>' : '') +
     '<h3>' + esc(p.n) + '</h3>' +
     '<p>' + esc(p.d || 'Pregúntanos por medidas, colores y opciones de marca.') + '</p>' +
@@ -145,14 +140,12 @@ function build() {
     }
   });
 
-  // Material POP y kits
+  // Material POP
   const popPage = page('pg-pop', `
     <span class="eyebrow">Punto de venta</span>
     <h2>Material POP <em>a la medida</em></h2>
     <p class="lead">En el punto de venta se decide la compra. Producimos las piezas que capturan la mirada y empujan tu producto fuera del anaquel.</p>
     <div class="pop">${[['Exhibidores', 'De piso y de mostrador, a la medida de tu producto.'], ['Habladores', 'Mensajes y precios justo donde el cliente decide.'], ['Rompetráficos y stoppers', 'Piezas que sobresalen del anaquel y frenan la mirada.'], ['Vinilos y señalización', 'Vitrinas, pisos y paredes con la identidad de tu marca.']].map((s) => `<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}</div>
-    <h4 class="sub">Kits por ocasión</h4>
-    <div class="kits">${KITS.map((k) => `<div><h3>${k[0]}</h3><p>${k[1]}</p></div>`).join('')}</div>
     <figure class="kit-photo"><img src="img/trabajos/t19.webp" alt=""><figcaption>Kit corporativo entregado por Magenta POP</figcaption></figure>`);
 
   // Magenta Lab
@@ -174,10 +167,11 @@ function build() {
     <div class="b-rows">
       <a href="${WA_LINK}"><small>WhatsApp</small><b>${WA}</b></a>
       <a href="mailto:${MAIL}"><small>Correo</small><b>${MAIL}</b></a>
+      <a href="${IG_LINK}"><small>Instagram</small><b>${IG}</b></a>
     </div>
     <span class="b-note">Las fotos de productos son de referencia. Colores, medidas y técnicas de marca pueden variar según disponibilidad.</span>`, false);
 
-  index.push(['Material POP y kits', '', popPage], ['Magenta Lab', '', labPage]);
+  index.push(['Material POP', '', popPage], ['Magenta Lab', '', labPage]);
   pages[idxAt] = pages[idxAt].replace('%%INDEX%%', `
     <span class="eyebrow">Contenido</span>
     <h2>Encuentra<br><em>lo que buscas</em></h2>

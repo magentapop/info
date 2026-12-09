@@ -17,6 +17,7 @@ python3 -m http.server 8000
 
 - WhatsApp y teléfono: `+57 310 811 4923` (`573108114923` en los enlaces `wa.me` y en la variable `WA` del script).
 - Correo: `infomagentapop@gmail.com`.
+- Instagram: `@majenta_pop`. La ventana "Síguenos en Instagram" aparece una vez a los 15 segundos o al bajar un tercio de la página; si la cierran, no vuelve a salir en 7 días.
 - El formulario no tiene servidor: muestra un mensaje de gracias y ofrece enviar la solicitud por WhatsApp con todos los datos.
 
 ## Clientes y trabajos
