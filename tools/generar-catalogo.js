@@ -85,7 +85,7 @@ function card(p) {
 }
 
 function footer(n) {
-  return '<footer class="pf"><img src="logo.svg" alt=""><span>' + WA + ' · ' + MAIL + '</span><b>' + n + '</b></footer>';
+  return '<footer class="pf"><img src="logo.svg" alt=""><span>' + WA + ' · ' + MAIL + ' · Instagram ' + IG + '</span><b>' + n + '</b></footer>';
 }
 
 function build() {
