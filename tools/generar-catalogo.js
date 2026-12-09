@@ -18,8 +18,8 @@ const OUT = path.join(ROOT, 'catalogo-magenta-pop.pdf');
 const WA = '+57 310 811 4923';
 const WA_LINK = 'https://wa.me/573108114923';
 const MAIL = 'infomagentapop@gmail.com';
-const IG = '@majenta_pop';
-const IG_LINK = 'https://www.instagram.com/majenta_pop/';
+const IG = '@magenta_pop';
+const IG_LINK = 'https://www.instagram.com/magenta_pop/';
 const PER_PAGE = 6;
 
 const CATS = [
