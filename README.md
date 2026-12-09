@@ -13,20 +13,21 @@ Abre `index.html` en el navegador, o sírvelo localmente:
 python3 -m http.server 8000
 ```
 
-## Antes de publicar, reemplaza
+## Datos de contacto
 
-- Números de teléfono y WhatsApp (`573001234567`, `+57 (1) 555 0192`): busca y reemplaza en `index.html`; el número de WhatsApp también está en la variable `WA` del script.
-- Correo `ventas@magentapop.com.co` y dirección de la planta.
-- Logos de clientes (bloques "Logo cliente") y testimonios marcados como "Ejemplo".
-- Productos del catálogo: lista `PRODUCTS` en el script (nombre, categoría, ícono y técnicas).
-- Técnicas de marca: lista `TECHS` en el script.
+- WhatsApp y teléfono: `+57 310 811 4923` (`573108114923` en los enlaces `wa.me` y en la variable `WA` del script).
+- Correo: `infomagentapop@gmail.com`.
 - El formulario no tiene servidor: muestra un mensaje de gracias y ofrece enviar la solicitud por WhatsApp con todos los datos.
+
+## Clientes y trabajos
+
+- `img/clientes/`: logos de las empresas cliente (franja "Empresas que ya confían en nosotros").
+- `img/trabajos/`: fotos de trabajos reales. Se usan en el inicio y en la galería "Trabajos reales"; para agregar una, copia otro bloque `<button class="work" ...>` en `index.html`.
 
 ## Catálogo
 
 - `js/catalogo.js`: los 177 productos (nombre, referencia, categoría, descripción, medidas, área y técnica de marca, foto). Se generó a partir del *Portafolio Magenta POP* (PDF) y de los destacados del catálogo del mayorista. Puedes editar textos o categorías directamente ahí.
 - `img/productos/`: fotos de cada producto, extraídas de los PDF.
-- `img/tecnicas/`: fotos de trabajos reales para cada técnica de marca.
 
 ## Magenta Lab
 

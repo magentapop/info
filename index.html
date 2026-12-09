@@ -87,7 +87,7 @@ section{position:relative}
 .hero h1 .out{color:transparent;-webkit-text-stroke:3px #fff}
 .hero-copy > p{font-size:19px;color:#EBD9F1;max-width:540px}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
-.hero-stats{display:grid;grid-template-columns:repeat(4,auto);gap:30px;justify-content:start;margin-top:8px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,auto);gap:30px;justify-content:start;margin-top:8px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18)}
 .stat strong{display:block;font-size:38px;font-weight:900;line-height:1;color:#fff}
 .stat strong i{font-style:normal;color:var(--magenta)}
 .stat > span{font-size:13px;color:#D6C1E0}
@@ -127,10 +127,6 @@ section{position:relative}
 
 /* ---------- Clientes ---------- */
 .clients{padding:90px 0 40px}
-.clients-row{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
-.clients-row p{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);flex:0 0 220px}
-.client-logos{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.client-logo{height:64px;border-radius:14px;border:2px dashed #DCC6E4;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#B59BC2}
 
 /* ---------- Servicios ---------- */
 .services{padding:80px 0 110px}
@@ -163,28 +159,6 @@ section{position:relative}
 .cat:hover .arrow{opacity:1;transform:none}
 
 /* ---------- Técnicas ---------- */
-.tech{padding:120px 0}
-.tech-wrap{display:grid;grid-template-columns:340px 1fr;gap:36px;align-items:stretch}
-.tech-tabs{display:flex;flex-direction:column;gap:10px}
-.tech-tab{display:flex;align-items:center;gap:16px;text-align:left;padding:18px 20px;border-radius:18px;border:2.5px solid var(--line);background:#fff;font-weight:800;font-size:17px;text-transform:uppercase;transition:all .2s ease}
-.tech-tab span{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:var(--lav);color:var(--purple);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;transition:all .2s ease}
-.tech-tab:hover{border-color:var(--purple)}
-.tech-tab[aria-selected="true"]{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:5px 5px 0 var(--magenta);transform:translateX(6px)}
-.tech-tab[aria-selected="true"] span{background:var(--magenta);color:#fff}
-.tech-panel{background:linear-gradient(140deg,var(--purple) 0%,var(--purple-dk) 100%);color:#fff;border-radius:30px;padding:48px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;position:relative;overflow:hidden;min-height:470px}
-.tech-panel::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--magenta);right:-140px;bottom:-160px;opacity:.9}
-.tech-info{display:flex;flex-direction:column;gap:18px;position:relative;z-index:2}
-.tech-info .big{font-size:clamp(40px,4.4vw,62px);text-transform:uppercase;line-height:.92}
-.tech-info p{font-size:17px;color:#EBD9F1}
-.tech-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
-.tech-meta div{background:rgba(255,255,255,.1);border-radius:16px;padding:14px 16px}
-.tech-meta small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:4px}
-.tech-meta b{font-size:15px;font-weight:600}
-.tech-visual{position:relative;z-index:2;display:flex;align-items:center;justify-content:center}
-.tech-card{width:260px;aspect-ratio:1;background:#fff;color:var(--purple);border-radius:36px;display:flex;align-items:center;justify-content:center;transform:rotate(6deg);box-shadow:12px 12px 0 var(--purple-xdk);position:relative}
-.tech-card .ico{width:170px;height:170px;stroke-width:2.4;color:var(--purple)}
-.tech-card .logo-stamp{position:absolute;left:auto;right:-58px;top:auto;bottom:-46px;width:120px;filter:drop-shadow(5px 6px 0 rgba(34,8,45,.5));transform:rotate(-12deg);animation:stamp .7s cubic-bezier(.3,1.6,.5,1) both}
-.tech-card .chip{position:absolute;left:-24px;top:22px;background:var(--magenta);color:#fff;font-weight:900;font-size:13px;text-transform:uppercase;padding:8px 14px;border-radius:999px;transform:rotate(-10deg);box-shadow:3px 3px 0 var(--purple-xdk)}
 @keyframes stamp{from{transform:rotate(-40deg) scale(2.2);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
 .fade-swap{animation:fadeSwap .45s ease both}
 @keyframes fadeSwap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -256,14 +230,6 @@ section{position:relative}
 .kit .kit-items{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-top:14px;opacity:.75}
 
 /* ---------- Por qué ---------- */
-.why{padding:120px 0}
-.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.why-card{padding:30px 26px;border-radius:var(--r);background:#fff;border:2px solid var(--line);display:flex;flex-direction:column;gap:12px;transition:transform .25s ease,box-shadow .25s ease}
-.why-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(61,18,80,.12)}
-.why-card .big{font-size:58px;font-weight:900;line-height:1;color:var(--purple)}
-.why-card .big i{font-style:normal;color:var(--magenta)}
-.why-card h3{font-size:18px;text-transform:uppercase}
-.why-card p{color:var(--muted);font-size:14.5px}
 
 /* ---------- Proceso ---------- */
 .process{padding:110px 0;background:linear-gradient(160deg,var(--purple) 0%,var(--purple-dk) 100%);color:#fff;overflow:hidden}
@@ -278,17 +244,6 @@ section{position:relative}
 .step .time{display:inline-block;width:fit-content;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:var(--magenta);padding:5px 12px;border-radius:999px}
 
 /* ---------- Testimonios ---------- */
-.testis{padding:110px 0}
-.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.testi{background:#fff;border-radius:var(--r);padding:32px;border:2.5px solid var(--purple);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px;position:relative}
-.testi:nth-child(2){transform:translateY(24px);box-shadow:6px 6px 0 var(--magenta);border-color:var(--magenta)}
-.testi .quote{font-size:70px;font-weight:900;line-height:.6;color:var(--magenta);height:30px}
-.testi p{font-size:17px;font-weight:500}
-.testi .who{display:flex;align-items:center;gap:12px;margin-top:auto}
-.testi .av{width:46px;height:46px;border-radius:50%;background:var(--lav);color:var(--purple);display:flex;align-items:center;justify-content:center;font-weight:900}
-.testi .who b{display:block;font-size:14px}
-.testi .who span{font-size:13px;color:var(--muted)}
-.testi .sample{position:absolute;right:18px;top:16px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#C4A7D0}
 
 /* ---------- FAQ ---------- */
 .faq{padding:40px 0 120px}
@@ -432,12 +387,6 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
 .modal-close{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;z-index:2}
 .cat .count{display:inline-block;margin-top:10px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--pink);transition:color .25s ease}
 .cat:hover .count{color:#fff}
-.tech-photo-wrap{position:relative;width:min(340px,100%)}
-.tech-photo{width:100%;aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:6px solid #fff;transform:rotate(4deg);box-shadow:12px 12px 0 var(--purple-xdk);background:#fff}
-.tech-photo img{width:100%;height:100%;object-fit:cover}
-.tech-photo-wrap .chip{position:absolute;left:-18px;top:26px;z-index:2;background:var(--magenta);color:#fff;font-weight:900;font-size:13px;text-transform:uppercase;padding:8px 14px;border-radius:999px;transform:rotate(-10deg);box-shadow:3px 3px 0 var(--purple-xdk)}
-.tech-photo-wrap .logo-stamp{position:absolute;right:-40px;bottom:-34px;width:110px;z-index:2;filter:drop-shadow(5px 6px 0 rgba(34,8,45,.5));transform:rotate(-12deg);animation:stamp .7s cubic-bezier(.3,1.6,.5,1) both}
-.tech-photo-wrap .caption{position:absolute;left:16px;bottom:14px;right:70px;z-index:2;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);transform:rotate(4deg)}
 
 /* ---------- Magenta Lab ---------- */
 .nav a.nav-lab{background:var(--lab);color:var(--lab-bg);font-weight:800}
@@ -518,11 +467,6 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
  .modal-img img{max-height:340px}
  .products{grid-template-columns:repeat(3,1fr)}
  .kits-grid{grid-template-columns:repeat(3,1fr)}
- .tech-wrap{grid-template-columns:1fr}
- .tech-tabs{flex-direction:row;flex-wrap:wrap}
- .tech-tab{flex:1 1 180px}
- .tech-tab[aria-selected="true"]{transform:translateY(-3px)}
- .client-logos{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:980px){
  .nav,.header-cta .btn{display:none}
@@ -536,10 +480,7 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
  .hero-logo{width:280px;right:50%;margin-right:-140px;top:50px}
  .badge-spin{left:4%;top:0;width:100px;height:100px}
  .hero-stats{grid-template-columns:repeat(2,auto)}
- .services-grid,.cats-grid,.testi-grid,.why-grid{grid-template-columns:1fr 1fr}
- .testi:nth-child(2){transform:none}
- .tech-panel{grid-template-columns:1fr;padding:36px}
- .tech-visual{min-height:280px}
+ .services-grid,.cats-grid{grid-template-columns:1fr 1fr}
  .pop-grid,.faq-grid,.contact-grid,.cta-box{grid-template-columns:1fr}
  .cta-box .pdf{display:none}
  .steps{grid-template-columns:1fr 1fr;row-gap:40px}
@@ -557,16 +498,12 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
  .hero-art{height:400px}
  .sticker{transform:scale(.82)}
  .sticker.s5{display:none}
- .services-grid,.cats-grid,.testi-grid,.why-grid,.kits-grid,.pop-list,.steps,.form,.tech-meta{grid-template-columns:1fr}
+ .services-grid,.cats-grid,.kits-grid,.pop-list,.steps,.form{grid-template-columns:1fr}
  .products{grid-template-columns:1fr 1fr;gap:12px}
  .p-body{padding:14px}
  .p-body h3{font-size:15px}
- .client-logos{grid-template-columns:repeat(2,1fr)}
- .clients-row p{flex-basis:100%}
  .kit{min-height:240px}
  .cta-box,.form-card{padding:30px 22px}
- .tech-card{width:210px}
- .tech-card .ico{width:120px;height:120px}
  .footer-top{grid-template-columns:1fr}
  .lab-grid{grid-template-columns:1fr}
  .p-media .p-cat{display:none}
@@ -581,6 +518,56 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .reveal{opacity:1;transform:none}
 }
+
+/* clientes */
+.clients{padding:80px 0 30px}
+.clients-head p{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-align:center;margin-bottom:26px}
+.logo-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.logo-track{display:flex;gap:22px;width:max-content;animation:marquee 38s linear infinite}
+.logo-marquee:hover .logo-track{animation-play-state:paused}
+.client-logo{flex:0 0 auto;height:104px;min-width:150px;padding:14px 22px;border-radius:20px;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;transition:transform .25s ease,border-color .25s ease}
+.client-logo:hover{transform:translateY(-4px);border-color:var(--magenta)}
+.client-logo img{max-height:76px;max-width:190px;width:auto;object-fit:contain}
+@keyframes marquee{to{transform:translateX(calc(-50% - 11px))}}
+/* fotos en el hero */
+.sticker.s-photo{padding:7px;border-radius:18px;width:150px;display:block;transition:transform .3s ease}
+.sticker.s-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block}
+.sticker.s-photo.s3{width:170px}
+.sticker.s-photo.s3 img{aspect-ratio:1}
+.sticker.s-photo.s1{left:-4%;top:0;width:132px}
+.sticker.s-photo.s3{left:-8%;top:auto;bottom:70px;width:140px}
+.sticker.s-photo.s5{left:auto;right:0;bottom:-6px;top:auto;width:132px}
+.badge-spin{top:190px;left:2%}
+/* trabajos */
+.works{padding:90px 0 110px}
+.works-grid{columns:4 240px;column-gap:18px}
+.work{display:block;width:100%;margin:0 0 18px;padding:0;border:0;border-radius:22px;overflow:hidden;position:relative;break-inside:avoid;cursor:zoom-in;background:var(--lav);box-shadow:0 10px 26px rgba(61,18,80,.12)}
+.work img{width:100%;height:auto;display:block;transition:transform .5s ease}
+.work:hover img,.work:focus-visible img{transform:scale(1.06)}
+.work:nth-child(3n+2){box-shadow:6px 6px 0 var(--magenta)}
+.work:nth-child(5n+1){box-shadow:6px 6px 0 var(--purple)}
+.work-cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;text-align:left;color:#fff;font-size:13px;background:linear-gradient(transparent,rgba(34,8,45,.85));opacity:0;transform:translateY(10px);transition:.3s ease}
+.work-cap b{display:block;font-size:16px;font-weight:800}
+.work:hover .work-cap,.work:focus-visible .work-cap{opacity:1;transform:none}
+.works-more{text-align:center;margin-top:20px}
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(20,4,28,.92);display:none;align-items:center;justify-content:center;padding:30px}
+.lightbox.open{display:flex}
+.lightbox figure{margin:0;max-width:min(900px,100%);text-align:center}
+.lightbox img{max-width:100%;max-height:80vh;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lightbox figcaption{color:#fff;font-weight:700;margin-top:14px}
+.lb-btn{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--purple);font-size:32px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:4px 4px 0 var(--magenta)}
+.lb-close{top:20px;right:20px}
+.lb-prev{left:20px;top:50%;transform:translateY(-50%)}
+.lb-next{right:20px;top:50%;transform:translateY(-50%)}
+@media (max-width:980px){.sticker.s-photo.s1{left:0;width:110px}.sticker.s-photo.s3{left:0;width:116px;bottom:30px}.sticker.s-photo.s5{right:0;bottom:0;width:104px}.badge-spin{top:140px;left:4%}}
+@media (max-width:640px){
+ .works-grid{columns:2;column-gap:12px}.work{margin-bottom:12px;border-radius:16px}
+ .work-cap{opacity:1;transform:none;padding:26px 10px 9px;font-size:11px}.work-cap b{font-size:13px}
+ .client-logo{height:84px;min-width:120px;padding:10px 16px}.client-logo img{max-height:60px;max-width:150px}
+ .sticker.s-photo.s1{width:92px}.sticker.s-photo.s3{width:96px}.sticker.s-photo.s5{width:88px}
+ .lb-prev,.lb-next{top:auto;bottom:24px;transform:none}
+}
+@media (prefers-reduced-motion:reduce){.logo-track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}.logo-track .client-logo[aria-hidden]{display:none}}
 </style>
 </head>
 <body>
@@ -648,9 +635,9 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
  <div class="container">
   <a href="#inicio" class="brand" aria-label="Magenta POP, inicio"><img src="logo.svg" alt="Magenta POP"></a>
   <nav class="nav" id="nav" aria-label="Principal">
+   <a href="#trabajos">Trabajos</a>
    <a href="#servicios">Servicios</a>
    <a href="#categorias">Categorías</a>
-   <a href="#tecnicas">Técnicas</a>
    <a href="#catalogo">Catálogo</a>
    <a href="#material-pop">Material POP</a>
    <a href="#faq">Preguntas</a>
@@ -675,32 +662,30 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
     <span><span class="hl">en las manos</span></span>
     <span class="out">de todos</span>
    </h1>
-   <p>Diseñamos, marcamos y entregamos <strong style="color:#fff">material POP y artículos promocionales</strong> que la gente sí usa. Seis técnicas de marca en planta propia y envío gratis a más de 200 municipios.</p>
+   <p>Diseñamos, marcamos y entregamos <strong style="color:#fff">material POP y artículos promocionales</strong> que la gente sí usa. Con la técnica de marca ideal para cada material y envío gratis a más de 200 municipios.</p>
    <div class="hero-actions">
     <a href="#catalogo" class="btn btn-mag">Explorar catálogo <svg class="ico"><use href="#i-arrow"/></svg></a>
     <a href="#contacto" class="btn btn-line">Pedir mockup gratis</a>
    </div>
    <div class="hero-stats">
     <div class="stat"><strong><span data-counter="4300" data-sep>0</span><i>+</i></strong><span>referencias</span></div>
-    <div class="stat"><strong><span data-counter="6">0</span></strong><span>técnicas propias</span></div>
     <div class="stat"><strong><span data-counter="200">0</span><i>+</i></strong><span>municipios con envío gratis</span></div>
     <div class="stat"><strong><span data-counter="48">0</span><i>h</i></strong><span>mockup sin costo</span></div>
    </div>
   </div>
 
-  <div class="hero-art" id="heroArt" aria-hidden="true">
-   <div class="blob b1"></div>
-   <div class="blob b2"></div>
-   <img class="hero-logo" src="logo.svg" alt="">
-   <div class="badge-spin">
+  <div class="hero-art" id="heroArt">
+   <div aria-hidden="true" class="blob b1"></div>
+   <div aria-hidden="true" class="blob b2"></div>
+   <img class="hero-logo" src="logo.svg" alt="" aria-hidden="true">
+   <div aria-hidden="true" class="badge-spin">
     <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" fill="#FF0068"/><text font-family="Rubik" font-weight="800" font-size="12.5" letter-spacing="2.6" fill="#fff"><textPath href="#circ">DISEÑO GRATIS • MARCA PROPIA • ENVÍO GRATIS •</textPath></text></svg>
     <div class="center"><span>★</span></div>
    </div>
-   <div class="sticker s-round s1" data-depth="18" style="--rot:-10deg"><svg class="ico"><use href="#i-mug"/></svg></div>
-   <div class="sticker s2" data-depth="30" style="--rot:8deg"><svg class="ico"><use href="#i-cap"/></svg>Gorras<br>bordadas</div>
-   <div class="sticker s-round s3" data-depth="24" style="--rot:6deg"><svg class="ico"><use href="#i-termo"/></svg></div>
-   <div class="sticker s4" data-depth="14" style="--rot:-6deg"><svg class="ico"><use href="#i-power"/></svg>Tecno<br>marcada</div>
-   <div class="sticker s-round s5" data-depth="22" style="--rot:-4deg"><svg class="ico"><use href="#i-tote"/></svg></div>
+   <a href="#trabajos" class="sticker s-photo s1" data-depth="18" style="--rot:-8deg"><img src="img/trabajos/t13.webp" alt=""></a>
+   <div class="sticker s2" data-depth="30" style="--rot:8deg" aria-hidden="true"><svg class="ico"><use href="#i-camera"/></svg>Trabajos<br>reales</div>
+   <a href="#trabajos" class="sticker s-photo s3" data-depth="24" style="--rot:6deg"><img src="img/trabajos/t10.webp" alt=""></a>
+   <a href="#trabajos" class="sticker s-photo s5" data-depth="22" style="--rot:-5deg"><img src="img/trabajos/t16.webp" alt=""></a>
   </div>
  </div>
 </section>
@@ -712,15 +697,26 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
 </div>
 
 <!-- ============ CLIENTES ============ -->
-<section class="clients">
- <div class="container clients-row reveal">
-  <p>Marcas que ya confían en nosotros</p>
-  <div class="client-logos">
-   <div class="client-logo">Logo cliente</div><div class="client-logo">Logo cliente</div><div class="client-logo">Logo cliente</div>
-   <div class="client-logo">Logo cliente</div><div class="client-logo">Logo cliente</div><div class="client-logo">Logo cliente</div>
+<section class="clients" aria-label="Clientes">
+ <div class="container clients-head reveal"><p>Empresas que ya confían en nosotros</p></div>
+ <div class="logo-marquee reveal"><div class="logo-track"><div class="client-logo"><img src="img/clientes/semovil.png" alt="Semovil, Consorcio Servicios de Movilidad de Buga" loading="lazy"></div><div class="client-logo"><img src="img/clientes/global-services.png" alt="Global Services Inmobiliaria S.A.S." loading="lazy"></div><div class="client-logo"><img src="img/clientes/mintransporte.png" alt="Ministerio de Transporte" loading="lazy"></div><div class="client-logo"><img src="img/clientes/mfs-sopo.png" alt="Consorcio Movilidad Futura Sopó" loading="lazy"></div><div class="client-logo"><img src="img/clientes/tc-cajica.png" alt="Consorcio Tránsito y Trámites Inteligentes de Cajicá" loading="lazy"></div><div class="client-logo"><img src="img/clientes/transito-tunja.png" alt="Tránsito Tunja" loading="lazy"></div><div class="client-logo"><img src="img/clientes/stm-cucuta.png" alt="STM, Consorcio Servicios de Tránsito y Movilidad de Cúcuta" loading="lazy"></div><div class="client-logo"><img src="img/clientes/itga.png" alt="ITGA" loading="lazy"></div><div class="client-logo"><img src="img/clientes/caracol-radio.png" alt="Caracol Radio" loading="lazy"></div><div class="client-logo" aria-hidden="true"><img src="img/clientes/semovil.png" alt="" loading="lazy"></div><div class="client-logo" aria-hidden="true"><img src="img/clientes/global-services.png" alt="" loading="lazy"></div><div class="client-logo" aria-hidden="true"><img src="img/clientes/mintransporte.png" alt="" loading="lazy"></div><div class="client-logo" aria-hidden="true"><img src="img/clientes/mfs-sopo.png" alt="" loading="lazy"></div><div class="client-logo" aria-hidden="true"><img src="img/clientes/tc-cajica.png" alt="" loading="lazy"></div><div class="client-logo" aria-hidden="true"><img src="img/clientes/transito-tunja.png" alt="" loading="lazy"></div><div class="client-logo" aria-hidden="true"><img src="img/clientes/stm-cucuta.png" alt="" loading="lazy"></div><div class="client-logo" aria-hidden="true"><img src="img/clientes/itga.png" alt="" loading="lazy"></div><div class="client-logo" aria-hidden="true"><img src="img/clientes/caracol-radio.png" alt="" loading="lazy"></div></div></div>
+</section>
+
+<!-- ============ TRABAJOS ============ -->
+<section class="works" id="trabajos">
+ <div class="container">
+  <div class="sec-head reveal">
+   <div>
+    <span class="eyebrow">Hecho por Magenta POP</span>
+    <h2 class="h-section">Trabajos<br><em>reales</em></h2>
+   </div>
+   <p class="lead">Sombrillas, vasos térmicos, cobijas bordadas, trofeos y kits que ya entregamos a nuestros clientes. Toca una foto para verla en grande.</p>
   </div>
+  <div class="works-grid" id="worksGrid"><button class="work reveal" data-full="img/trabajos/t13.webp" data-cap="Vasos térmicos con logo · Tránsito Cajicá y MFS"><img src="img/trabajos/t13.webp" alt="Vasos térmicos con logo, Tránsito Cajicá y MFS" loading="lazy"><span class="work-cap"><b>Vasos térmicos con logo</b>Tránsito Cajicá y MFS</span></button><button class="work reveal" data-full="img/trabajos/t10.webp" data-cap="Sombrilla corporativa · Tránsito Cajicá"><img src="img/trabajos/t10.webp" alt="Sombrilla corporativa, Tránsito Cajicá" loading="lazy"><span class="work-cap"><b>Sombrilla corporativa</b>Tránsito Cajicá</span></button><button class="work reveal" data-full="img/trabajos/t05.webp" data-cap="Trofeo en acrílico · Reconocimiento empresarial"><img src="img/trabajos/t05.webp" alt="Trofeo en acrílico, Reconocimiento empresarial" loading="lazy"><span class="work-cap"><b>Trofeo en acrílico</b>Reconocimiento empresarial</span></button><button class="work reveal" data-full="img/trabajos/t16.webp" data-cap="Cobijas bordadas · Torre Fuerte"><img src="img/trabajos/t16.webp" alt="Cobijas bordadas, Torre Fuerte" loading="lazy"><span class="work-cap"><b>Cobijas bordadas</b>Torre Fuerte</span></button><button class="work reveal" data-full="img/trabajos/t01.webp" data-cap="Vaso grabado con nombre · Regalo personalizado"><img src="img/trabajos/t01.webp" alt="Vaso grabado con nombre, Regalo personalizado" loading="lazy"><span class="work-cap"><b>Vaso grabado con nombre</b>Regalo personalizado</span></button><button class="work reveal" data-full="img/trabajos/t08.webp" data-cap="Cuaderno corporativo · Tránsito Cajicá"><img src="img/trabajos/t08.webp" alt="Cuaderno corporativo, Tránsito Cajicá" loading="lazy"><span class="work-cap"><b>Cuaderno corporativo</b>Tránsito Cajicá</span></button><button class="work reveal" data-full="img/trabajos/t11.webp" data-cap="Sombrilla corporativa · MIG 21"><img src="img/trabajos/t11.webp" alt="Sombrilla corporativa, MIG 21" loading="lazy"><span class="work-cap"><b>Sombrilla corporativa</b>MIG 21</span></button><button class="work reveal" data-full="img/trabajos/t04.webp" data-cap="Medalla conmemorativa · Con estuche de lujo"><img src="img/trabajos/t04.webp" alt="Medalla conmemorativa, Con estuche de lujo" loading="lazy"><span class="work-cap"><b>Medalla conmemorativa</b>Con estuche de lujo</span></button><button class="work reveal" data-full="img/trabajos/t19.webp" data-cap="Kit corporativo · Libreta, mug, botilito y tula"><img src="img/trabajos/t19.webp" alt="Kit corporativo, Libreta, mug, botilito y tula" loading="lazy"><span class="work-cap"><b>Kit corporativo</b>Libreta, mug, botilito y tula</span></button><button class="work reveal" data-full="img/trabajos/t14.webp" data-cap="Sombrilla corporativa · UT SEIT"><img src="img/trabajos/t14.webp" alt="Sombrilla corporativa, UT SEIT" loading="lazy"><span class="work-cap"><b>Sombrilla corporativa</b>UT SEIT</span></button><button class="work reveal" data-full="img/trabajos/t09.webp" data-cap="Libreta personalizada · STM Cúcuta"><img src="img/trabajos/t09.webp" alt="Libreta personalizada, STM Cúcuta" loading="lazy"><span class="work-cap"><b>Libreta personalizada</b>STM Cúcuta</span></button><button class="work reveal" data-full="img/trabajos/t07.webp" data-cap="Parche institucional · Satena"><img src="img/trabajos/t07.webp" alt="Parche institucional, Satena" loading="lazy"><span class="work-cap"><b>Parche institucional</b>Satena</span></button><button class="work reveal" data-full="img/trabajos/t17.webp" data-cap="Sombrilla corporativa · Tránsito Tunja"><img src="img/trabajos/t17.webp" alt="Sombrilla corporativa, Tránsito Tunja" loading="lazy"><span class="work-cap"><b>Sombrilla corporativa</b>Tránsito Tunja</span></button><button class="work reveal" data-full="img/trabajos/t02.webp" data-cap="Vaso con nombre · Regalo personalizado"><img src="img/trabajos/t02.webp" alt="Vaso con nombre, Regalo personalizado" loading="lazy"><span class="work-cap"><b>Vaso con nombre</b>Regalo personalizado</span></button><button class="work reveal" data-full="img/trabajos/t12.webp" data-cap="Sombrilla corporativa · MFS Sopó"><img src="img/trabajos/t12.webp" alt="Sombrilla corporativa, MFS Sopó" loading="lazy"><span class="work-cap"><b>Sombrilla corporativa</b>MFS Sopó</span></button><button class="work reveal" data-full="img/trabajos/t18.webp" data-cap="Caja en bambú grabada · Global Services Inmobiliaria"><img src="img/trabajos/t18.webp" alt="Caja en bambú grabada, Global Services Inmobiliaria" loading="lazy"><span class="work-cap"><b>Caja en bambú grabada</b>Global Services Inmobiliaria</span></button><button class="work reveal" data-full="img/trabajos/t03.webp" data-cap="Llaveros y pines · Personalizados"><img src="img/trabajos/t03.webp" alt="Llaveros y pines, Personalizados" loading="lazy"><span class="work-cap"><b>Llaveros y pines</b>Personalizados</span></button><button class="work reveal" data-full="img/trabajos/t15.webp" data-cap="Cobija bordada · Torre Fuerte"><img src="img/trabajos/t15.webp" alt="Cobija bordada, Torre Fuerte" loading="lazy"><span class="work-cap"><b>Cobija bordada</b>Torre Fuerte</span></button><button class="work reveal" data-full="img/trabajos/t06.webp" data-cap="Plato sublimado · Fecha especial"><img src="img/trabajos/t06.webp" alt="Plato sublimado, Fecha especial" loading="lazy"><span class="work-cap"><b>Plato sublimado</b>Fecha especial</span></button></div>
+  <div class="works-more reveal"><a href="#contacto" class="btn btn-mag">Quiero algo así para mi marca <svg class="ico"><use href="#i-arrow"/></svg></a></div>
  </div>
 </section>
+
 
 <!-- ============ SERVICIOS ============ -->
 <section class="services" id="servicios">
@@ -793,26 +789,10 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
  </div>
 </section>
 
-<!-- ============ TÉCNICAS ============ -->
-<section class="tech" id="tecnicas">
- <div class="container">
-  <div class="sec-head reveal">
-   <div>
-    <span class="eyebrow">Planta propia</span>
-    <h2 class="h-section">6 técnicas,<br><em>cero</em> intermediarios</h2>
-   </div>
-   <p class="lead">Marcamos con máquinas propias, sin subcontratar procesos clave. Así controlamos calidad, color y tiempos de entrega. Elige una técnica para conocerla.</p>
-  </div>
-  <div class="tech-wrap reveal">
-   <div class="tech-tabs" role="tablist" aria-label="Técnicas de marca" id="techTabs"></div>
-   <div class="tech-panel" role="tabpanel" id="techPanel" aria-live="polite"></div>
-  </div>
- </div>
-</section>
 
 <div class="ticker alt" aria-hidden="true">
  <div class="ticker-track" data-ticker>
-  <div class="ticker-item">Diseño sin costo <svg class="ico"><use href="#i-star"/></svg> Mockup en 48 h <svg class="ico"><use href="#i-star"/></svg> Envío gratis a 200+ municipios <svg class="ico"><use href="#i-star"/></svg> Control de calidad en planta <svg class="ico"><use href="#i-star"/></svg> Magenta Lab: diseño, redes y video <svg class="ico"><use href="#i-star"/></svg></div>
+  <div class="ticker-item">Diseño sin costo <svg class="ico"><use href="#i-star"/></svg> Mockup en 48 h <svg class="ico"><use href="#i-star"/></svg> Envío gratis a 200+ municipios <svg class="ico"><use href="#i-star"/></svg> Control de calidad <svg class="ico"><use href="#i-star"/></svg> Magenta Lab: diseño, redes y video <svg class="ico"><use href="#i-star"/></svg></div>
  </div>
 </div>
 
@@ -897,6 +877,112 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
  </div>
 </section>
 
+
+
+<!-- ============ PROCESO ============ -->
+<section class="process" id="proceso">
+ <div class="container">
+  <div class="sec-head reveal">
+   <div>
+    <span class="eyebrow" style="color:var(--pink)">Cómo trabajamos</span>
+    <h2 class="h-section" style="color:#fff">Simple,<br><em style="color:#fff;background:var(--magenta);padding:0 .12em;border-radius:.1em">rápido</em> y claro</h2>
+   </div>
+   <p class="lead">Cuatro pasos y tu marca está en la calle.</p>
+  </div>
+  <div class="steps">
+   <div class="step reveal"><div class="dot">1</div><span class="time">Menos de 24 h</span><h3>Cuéntanos</h3><p>Por formulario, WhatsApp o llamada: qué necesitas, cuántas unidades y para cuándo.</p></div>
+   <div class="step reveal d1"><div class="dot">2</div><span class="time">48 h · sin costo</span><h3>Diseño y cotización</h3><p>Recibes propuesta de precio y mockup de tu marca aplicada en cada producto.</p></div>
+   <div class="step reveal d2"><div class="dot">3</div><span class="time">Control de calidad</span><h3>Producción</h3><p>Marcamos tus productos y revisamos la calidad de cada unidad antes del despacho.</p></div>
+   <div class="step reveal d3"><div class="dot">4</div><span class="time">200+ municipios</span><h3>Entrega</h3><p>Llegamos a tus sedes, tiendas o evento. Envío gratis a municipios seleccionados.</p></div>
+  </div>
+ </div>
+</section>
+
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+ <div class="container faq-grid">
+  <div class="reveal">
+   <span class="eyebrow">Preguntas frecuentes</span>
+   <h2 class="h-section" style="margin:14px 0 18px">Resolvemos<br><em>tus dudas</em></h2>
+   <p class="lead">¿Tienes otra pregunta? Escríbenos por WhatsApp y un asesor te responde.</p>
+   <a href="https://wa.me/573108114923?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20sus%20productos." target="_blank" rel="noopener" class="btn btn-purple" style="margin-top:24px">Preguntar por WhatsApp</a>
+  </div>
+  <div class="faq-list reveal d1">
+   <details class="faq-item" open><summary>¿Cuál es el pedido mínimo?<i>+</i></summary><div class="ans">Depende del producto y de la técnica de marca. En la cotización te indicamos el mínimo de cada referencia y las escalas de precio por cantidad.</div></details>
+   <details class="faq-item"><summary>¿El diseño y el mockup tienen costo?<i>+</i></summary><div class="ans">No. Te enviamos la propuesta con el mockup de tu marca aplicada en menos de 48 horas, sin costo.</div></details>
+   <details class="faq-item"><summary>¿Qué técnica de marca me conviene?<i>+</i></summary><div class="ans">Depende del material, la forma del producto y el efecto que buscas. Láser para metal, sublimación para cerámica y poliéster, serigrafía o DTF para textiles, tampografía para superficies curvas. Nuestros asesores te recomiendan la mejor opción.</div></details>
+   <details class="faq-item"><summary>¿Hacen envíos a todo el país?<i>+</i></summary><div class="ans">Sí. Despachamos a todo el territorio nacional y el envío es gratis a más de 200 municipios seleccionados. También entregamos en varias sedes en un mismo pedido.</div></details>
+   <details class="faq-item"><summary>¿Cuánto tarda la producción?<i>+</i></summary><div class="ans">El tiempo depende de la cantidad, el producto y la técnica. Te damos una fecha de entrega clara desde la cotización; si tienes una fecha límite, cuéntanos para planear la producción.</div></details>
+   <details class="faq-item"><summary>¿Qué es Magenta Lab?<i>+</i></summary><div class="ans">Es nuestro servicio creativo para empresas: diseño web, redes sociales, contenido, diseño gráfico, branding, edición de video y motion graphics. Cada entrega la revisa y valida un diseñador profesional, y se puede combinar con productos marcados.</div></details>
+   <details class="faq-item"><summary>¿Puedo pedir una muestra antes de producir?<i>+</i></summary><div class="ans">Escríbenos y revisamos las opciones de muestra física según el producto y la técnica que elijas.</div></details>
+  </div>
+ </div>
+</section>
+
+<!-- ============ CTA DESCARGA ============ -->
+<section class="cta-band" id="descarga">
+ <div class="container">
+  <div class="cta-box reveal">
+   <div style="position:relative">
+    <h2>Llévate el catálogo completo</h2>
+    <p>Más de 4.300 productos con fichas técnicas, medidas y precios de referencia. Te lo enviamos al instante por WhatsApp.</p>
+    <div class="cta-actions">
+    <a href="https://wa.me/573108114923?text=Hola%2C%20quiero%20recibir%20el%20cat%C3%A1logo%20completo%20en%20PDF." target="_blank" rel="noopener" class="btn btn-white"><svg class="ico"><use href="#i-down"/></svg> Recibir catálogo PDF</a>
+     <a href="#contacto" class="btn btn-line">Prefiero cotizar directo</a>
+    </div>
+   </div>
+   <div class="pdf" aria-hidden="true"><img src="logo.svg" alt=""><i></i><i style="width:70%"></i><i></i><i style="width:50%"></i></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="contact" id="contacto">
+ <div class="container contact-grid">
+  <div class="contact-info reveal">
+   <span class="eyebrow" style="color:var(--pink)">Hablemos</span>
+   <h2 class="h-section" style="color:#fff">Solicita tu<br><em>cotización</em></h2>
+   <p class="lead">Cuéntanos qué necesitas y te enviamos propuesta de diseño y precio en menos de 48 horas.</p>
+   <div class="c-list">
+    <a class="c-row" href="https://wa.me/573108114923" target="_blank" rel="noopener"><span class="ci" style="background:#25D366"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#fff" d="M12 3C7.03 3 3 6.76 3 11.4c0 2.37 1.07 4.5 2.8 6.03L5 21l3.86-1.26A10.3 10.3 0 0 0 12 19.8c4.97 0 9-3.76 9-8.4S16.97 3 12 3z"/></svg></span><div><small>WhatsApp</small><b>+57 300 123 4567</b></div></a>
+    <a class="c-row" href="tel:+573108114923"><span class="ci"><svg class="ico"><use href="#i-phone"/></svg></span><div><small>Llámanos</small><b>+57 310 811 4923</b></div></a>
+    <a class="c-row" href="mailto:infomagentapop@gmail.com"><span class="ci"><svg class="ico"><use href="#i-mail"/></svg></span><div><small>Correo</small><b>infomagentapop@gmail.com</b></div></a>
+    <div class="c-row"><span class="ci" style="background:var(--purple)"><svg class="ico"><use href="#i-pin"/></svg></span><div><small>Planta</small><b>Zona Industrial, Bogotá</b></div></div>
+   </div>
+  </div>
+  <div class="form-card reveal d1">
+   <div class="thanks" id="thanks">
+    <div class="ok"><svg class="ico"><use href="#i-check"/></svg></div>
+    <h3>¡Gracias por tu solicitud!</h3>
+    <p>Un asesor de Magenta POP te contactará en menos de 24 horas hábiles. Si prefieres acelerar, envíanos tu solicitud por WhatsApp.</p>
+    <a href="#" id="thanksWa" target="_blank" rel="noopener" class="btn btn-mag">Enviar también por WhatsApp</a>
+   </div>
+   <div id="formWrap">
+    <h3>Cuéntanos tu proyecto</h3>
+    <p>Todos los campos nos ayudan a darte un precio más exacto.</p>
+    <form class="form" id="quoteForm" novalidate>
+     <div class="field"><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" type="text" placeholder="Ej. María Gómez" required autocomplete="name"></div>
+     <div class="field"><label for="empresa">Empresa</label><input id="empresa" name="empresa" type="text" placeholder="Nombre de tu empresa" autocomplete="organization"></div>
+     <div class="field"><label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" placeholder="tu@empresa.com" required autocomplete="email"></div>
+     <div class="field"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" placeholder="300 000 0000" autocomplete="tel"></div>
+     <div class="field full"><label for="servicio">¿Qué necesitas?</label>
+      <select id="servicio" name="servicio"><option>Artículos promocionales</option><option>Material POP</option><option>Kits corporativos</option><option>Magenta Lab: diseño, redes, web o video</option><option>Productos + Magenta Lab</option></select></div>
+     <div class="field"><label for="cantidad">Cantidad aproximada</label>
+      <select id="cantidad" name="cantidad"><option>Menos de 100</option><option>100 a 500</option><option>500 a 2.000</option><option>Más de 2.000</option><option>Aún no sé</option></select></div>
+     <div class="field"><label for="fecha">¿Para cuándo lo necesitas?</label><input id="fecha" name="fecha" type="date"></div>
+     <div class="quote-box">
+      <small>Productos en tu cotización</small>
+      <div class="quote-items" id="quoteItems"></div>
+     </div>
+     <div class="field full"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" rows="3" placeholder="Cuéntanos sobre tu campaña, colores de marca, ideas..."></textarea></div>
+     <button type="submit" class="btn btn-mag">Solicitar cotización <svg class="ico"><use href="#i-arrow"/></svg></button>
+    </form>
+   </div>
+  </div>
+ </div>
+</section>
+
 <!-- ============ MAGENTA LAB ============ -->
 <section class="lab" id="lab">
  <div class="container">
@@ -907,7 +993,7 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
     <h2>Tu marca también<br>vive en <em>digital</em></h2>
     <p class="lead">El laboratorio creativo de Magenta POP. Diseñamos tu web, tus redes, tu contenido y tu identidad con el mismo cuidado con el que marcamos tus productos. Cada proyecto lo dirige y valida un profesional del diseño.</p>
     <div class="hero-actions">
-     <a href="https://wa.me/573001234567?text=Hola%2C%20quiero%20una%20asesor%C3%ADa%20de%20Magenta%20Lab%20para%20mi%20empresa." target="_blank" rel="noopener" class="btn btn-lab">Agendar asesoría <svg class="ico"><use href="#i-arrow"/></svg></a>
+     <a href="https://wa.me/573108114923?text=Hola%2C%20quiero%20una%20asesor%C3%ADa%20de%20Magenta%20Lab%20para%20mi%20empresa." target="_blank" rel="noopener" class="btn btn-lab">Agendar asesoría <svg class="ico"><use href="#i-arrow"/></svg></a>
      <a href="#lab-servicios" class="btn btn-lab-line">Ver servicios</a>
     </div>
    </div>
@@ -958,147 +1044,9 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
     <p class="lead">Lo que diseñamos en digital lo convertimos en productos marcados. Una sola marca, un solo equipo.</p>
    </div>
    <div class="lab-packs-grid">
-    <article class="pack reveal"><span class="tagline">Para empresas nuevas</span><h3>Marca desde cero</h3><ul><li><svg class="ico"><use href="#i-check"/></svg>Logotipo y manual de marca</li><li><svg class="ico"><use href="#i-check"/></svg>Papelería y plantillas</li><li><svg class="ico"><use href="#i-check"/></svg>Primer kit de merch marcado</li></ul><a href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20el%20plan%20Marca%20desde%20cero%20de%20Magenta%20Lab." target="_blank" rel="noopener" class="btn btn-purple">Quiero este plan</a></article>
-    <article class="pack reveal d1"><span class="combo">Más pedido</span><span class="tagline">Para crecer en digital</span><h3>Marca en redes</h3><ul><li><svg class="ico"><use href="#i-check"/></svg>Estrategia y parrilla mensual</li><li><svg class="ico"><use href="#i-check"/></svg>Diseño de publicaciones y reels</li><li><svg class="ico"><use href="#i-check"/></svg>Edición de video y reportes</li></ul><a href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20el%20plan%20Marca%20en%20redes%20de%20Magenta%20Lab." target="_blank" rel="noopener" class="btn btn-white">Quiero este plan</a></article>
-    <article class="pack reveal d2"><span class="tagline">Para lanzar en grande</span><h3>Lanzamiento 360°</h3><ul><li><svg class="ico"><use href="#i-check"/></svg>Landing page de campaña</li><li><svg class="ico"><use href="#i-check"/></svg>Contenido y video de lanzamiento</li><li><svg class="ico"><use href="#i-check"/></svg>Material POP y kits marcados</li></ul><a href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20el%20plan%20Lanzamiento%20360%20de%20Magenta%20Lab." target="_blank" rel="noopener" class="btn btn-white">Quiero este plan</a></article>
-   </div>
-  </div>
- </div>
-</section>
-
-<!-- ============ POR QUÉ ============ -->
-<section class="why">
- <div class="container">
-  <div class="sec-head reveal">
-   <div>
-    <span class="eyebrow">Por qué Magenta POP</span>
-    <h2 class="h-section">Números que<br><em>hablan</em></h2>
-   </div>
-  </div>
-  <div class="why-grid">
-   <div class="why-card reveal"><div class="big"><span data-counter="4300" data-sep>0</span><i>+</i></div><h3>Referencias</h3><p>Uno de los catálogos más amplios de artículos promocionales y material POP del país.</p></div>
-   <div class="why-card reveal d1"><div class="big"><span data-counter="6">0</span></div><h3>Técnicas propias</h3><p>Tampografía, serigrafía, láser, sublimación, impresión UV y DTF, sin subcontratar.</p></div>
-   <div class="why-card reveal d2"><div class="big"><span data-counter="200">0</span><i>+</i></div><h3>Municipios</h3><p>Con entrega gratis en municipios seleccionados de todo el territorio nacional.</p></div>
-   <div class="why-card reveal d3"><div class="big"><span data-counter="24">0</span><i>h</i></div><h3>Respuesta</h3><p>Te contactamos en menos de 24 horas hábiles y te acompañamos hasta la entrega.</p></div>
-  </div>
- </div>
-</section>
-
-<!-- ============ PROCESO ============ -->
-<section class="process" id="proceso">
- <div class="container">
-  <div class="sec-head reveal">
-   <div>
-    <span class="eyebrow" style="color:var(--pink)">Cómo trabajamos</span>
-    <h2 class="h-section" style="color:#fff">Simple,<br><em style="color:#fff;background:var(--magenta);padding:0 .12em;border-radius:.1em">rápido</em> y claro</h2>
-   </div>
-   <p class="lead">Cuatro pasos y tu marca está en la calle.</p>
-  </div>
-  <div class="steps">
-   <div class="step reveal"><div class="dot">1</div><span class="time">Menos de 24 h</span><h3>Cuéntanos</h3><p>Por formulario, WhatsApp o llamada: qué necesitas, cuántas unidades y para cuándo.</p></div>
-   <div class="step reveal d1"><div class="dot">2</div><span class="time">48 h · sin costo</span><h3>Diseño y cotización</h3><p>Recibes propuesta de precio y mockup de tu marca aplicada en cada producto.</p></div>
-   <div class="step reveal d2"><div class="dot">3</div><span class="time">En planta propia</span><h3>Producción</h3><p>Marcamos con nuestras máquinas y revisamos la calidad antes de cada despacho.</p></div>
-   <div class="step reveal d3"><div class="dot">4</div><span class="time">200+ municipios</span><h3>Entrega</h3><p>Llegamos a tus sedes, tiendas o evento. Envío gratis a municipios seleccionados.</p></div>
-  </div>
- </div>
-</section>
-
-<!-- ============ TESTIMONIOS ============ -->
-<section class="testis">
- <div class="container">
-  <div class="sec-head reveal">
-   <div>
-    <span class="eyebrow">Clientes felices</span>
-    <h2 class="h-section">Lo que<br><em>dicen</em></h2>
-   </div>
-  </div>
-  <div class="testi-grid">
-   <figure class="testi reveal" style="margin:0"><span class="sample">Ejemplo</span><div class="quote">“</div><p>Marcamos más de 2.000 termos para nuestro lanzamiento y la calidad fue consistente en toda la entrega.</p><figcaption class="who"><span class="av">GM</span><div><b>Gerente de Mercadeo</b><span>Marca de consumo masivo</span></div></figcaption></figure>
-   <figure class="testi reveal d1" style="margin:0"><span class="sample">Ejemplo</span><div class="quote">“</div><p>El catálogo tan amplio nos permitió encontrar un solo proveedor para todo el kit de bienvenida.</p><figcaption class="who"><span class="av">TH</span><div><b>Coordinadora de Talento Humano</b><span>Empresa de servicios</span></div></figcaption></figure>
-   <figure class="testi reveal d2" style="margin:0"><span class="sample">Ejemplo</span><div class="quote">“</div><p>El envío gratis a nuestras sedes regionales simplificó toda la logística de la activación.</p><figcaption class="who"><span class="av">TM</span><div><b>Jefe de Trade Marketing</b><span>Cadena retail</span></div></figcaption></figure>
-  </div>
- </div>
-</section>
-
-<!-- ============ FAQ ============ -->
-<section class="faq" id="faq">
- <div class="container faq-grid">
-  <div class="reveal">
-   <span class="eyebrow">Preguntas frecuentes</span>
-   <h2 class="h-section" style="margin:14px 0 18px">Resolvemos<br><em>tus dudas</em></h2>
-   <p class="lead">¿Tienes otra pregunta? Escríbenos por WhatsApp y un asesor te responde.</p>
-   <a href="https://wa.me/573001234567?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20sus%20productos." target="_blank" rel="noopener" class="btn btn-purple" style="margin-top:24px">Preguntar por WhatsApp</a>
-  </div>
-  <div class="faq-list reveal d1">
-   <details class="faq-item" open><summary>¿Cuál es el pedido mínimo?<i>+</i></summary><div class="ans">Depende del producto y de la técnica de marca. En la cotización te indicamos el mínimo de cada referencia y las escalas de precio por cantidad.</div></details>
-   <details class="faq-item"><summary>¿El diseño y el mockup tienen costo?<i>+</i></summary><div class="ans">No. Te enviamos la propuesta con el mockup de tu marca aplicada en menos de 48 horas, sin costo.</div></details>
-   <details class="faq-item"><summary>¿Qué técnica de marca me conviene?<i>+</i></summary><div class="ans">Depende del material, la forma del producto y el efecto que buscas. Láser para metal, sublimación para cerámica y poliéster, serigrafía o DTF para textiles, tampografía para superficies curvas. Nuestros asesores te recomiendan la mejor opción.</div></details>
-   <details class="faq-item"><summary>¿Hacen envíos a todo el país?<i>+</i></summary><div class="ans">Sí. Despachamos a todo el territorio nacional y el envío es gratis a más de 200 municipios seleccionados. También entregamos en varias sedes en un mismo pedido.</div></details>
-   <details class="faq-item"><summary>¿Cuánto tarda la producción?<i>+</i></summary><div class="ans">El tiempo depende de la cantidad, el producto y la técnica. Te damos una fecha de entrega clara desde la cotización; si tienes una fecha límite, cuéntanos para planear la producción.</div></details>
-   <details class="faq-item"><summary>¿Qué es Magenta Lab?<i>+</i></summary><div class="ans">Es nuestro servicio creativo para empresas: diseño web, redes sociales, contenido, diseño gráfico, branding, edición de video y motion graphics. Cada entrega la revisa y valida un diseñador profesional, y se puede combinar con productos marcados.</div></details>
-   <details class="faq-item"><summary>¿Puedo pedir una muestra antes de producir?<i>+</i></summary><div class="ans">Escríbenos y revisamos las opciones de muestra física según el producto y la técnica que elijas.</div></details>
-  </div>
- </div>
-</section>
-
-<!-- ============ CTA DESCARGA ============ -->
-<section class="cta-band" id="descarga">
- <div class="container">
-  <div class="cta-box reveal">
-   <div style="position:relative">
-    <h2>Llévate el catálogo completo</h2>
-    <p>Más de 4.300 productos con fichas técnicas, medidas y precios de referencia. Te lo enviamos al instante por WhatsApp.</p>
-    <div class="cta-actions">
-    <a href="https://wa.me/573001234567?text=Hola%2C%20quiero%20recibir%20el%20cat%C3%A1logo%20completo%20en%20PDF." target="_blank" rel="noopener" class="btn btn-white"><svg class="ico"><use href="#i-down"/></svg> Recibir catálogo PDF</a>
-     <a href="#contacto" class="btn btn-line">Prefiero cotizar directo</a>
-    </div>
-   </div>
-   <div class="pdf" aria-hidden="true"><img src="logo.svg" alt=""><i></i><i style="width:70%"></i><i></i><i style="width:50%"></i></div>
-  </div>
- </div>
-</section>
-
-<!-- ============ CONTACTO ============ -->
-<section class="contact" id="contacto">
- <div class="container contact-grid">
-  <div class="contact-info reveal">
-   <span class="eyebrow" style="color:var(--pink)">Hablemos</span>
-   <h2 class="h-section" style="color:#fff">Solicita tu<br><em>cotización</em></h2>
-   <p class="lead">Cuéntanos qué necesitas y te enviamos propuesta de diseño y precio en menos de 48 horas.</p>
-   <div class="c-list">
-    <a class="c-row" href="https://wa.me/573001234567" target="_blank" rel="noopener"><span class="ci" style="background:#25D366"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#fff" d="M12 3C7.03 3 3 6.76 3 11.4c0 2.37 1.07 4.5 2.8 6.03L5 21l3.86-1.26A10.3 10.3 0 0 0 12 19.8c4.97 0 9-3.76 9-8.4S16.97 3 12 3z"/></svg></span><div><small>WhatsApp</small><b>+57 300 123 4567</b></div></a>
-    <a class="c-row" href="tel:+5715550192"><span class="ci"><svg class="ico"><use href="#i-phone"/></svg></span><div><small>Teléfono</small><b>+57 (1) 555 0192</b></div></a>
-    <a class="c-row" href="mailto:ventas@magentapop.com.co"><span class="ci"><svg class="ico"><use href="#i-mail"/></svg></span><div><small>Correo</small><b>ventas@magentapop.com.co</b></div></a>
-    <div class="c-row"><span class="ci" style="background:var(--purple)"><svg class="ico"><use href="#i-pin"/></svg></span><div><small>Planta</small><b>Zona Industrial, Bogotá</b></div></div>
-   </div>
-  </div>
-  <div class="form-card reveal d1">
-   <div class="thanks" id="thanks">
-    <div class="ok"><svg class="ico"><use href="#i-check"/></svg></div>
-    <h3>¡Gracias por tu solicitud!</h3>
-    <p>Un asesor de Magenta POP te contactará en menos de 24 horas hábiles. Si prefieres acelerar, envíanos tu solicitud por WhatsApp.</p>
-    <a href="#" id="thanksWa" target="_blank" rel="noopener" class="btn btn-mag">Enviar también por WhatsApp</a>
-   </div>
-   <div id="formWrap">
-    <h3>Cuéntanos tu proyecto</h3>
-    <p>Todos los campos nos ayudan a darte un precio más exacto.</p>
-    <form class="form" id="quoteForm" novalidate>
-     <div class="field"><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" type="text" placeholder="Ej. María Gómez" required autocomplete="name"></div>
-     <div class="field"><label for="empresa">Empresa</label><input id="empresa" name="empresa" type="text" placeholder="Nombre de tu empresa" autocomplete="organization"></div>
-     <div class="field"><label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" placeholder="tu@empresa.com" required autocomplete="email"></div>
-     <div class="field"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" placeholder="300 000 0000" autocomplete="tel"></div>
-     <div class="field full"><label for="servicio">¿Qué necesitas?</label>
-      <select id="servicio" name="servicio"><option>Artículos promocionales</option><option>Material POP</option><option>Kits corporativos</option><option>Magenta Lab: diseño, redes, web o video</option><option>Productos + Magenta Lab</option></select></div>
-     <div class="field"><label for="cantidad">Cantidad aproximada</label>
-      <select id="cantidad" name="cantidad"><option>Menos de 100</option><option>100 a 500</option><option>500 a 2.000</option><option>Más de 2.000</option><option>Aún no sé</option></select></div>
-     <div class="field"><label for="fecha">¿Para cuándo lo necesitas?</label><input id="fecha" name="fecha" type="date"></div>
-     <div class="quote-box">
-      <small>Productos en tu cotización</small>
-      <div class="quote-items" id="quoteItems"></div>
-     </div>
-     <div class="field full"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" rows="3" placeholder="Cuéntanos sobre tu campaña, colores de marca, ideas..."></textarea></div>
-     <button type="submit" class="btn btn-mag">Solicitar cotización <svg class="ico"><use href="#i-arrow"/></svg></button>
-    </form>
+    <article class="pack reveal"><span class="tagline">Para empresas nuevas</span><h3>Marca desde cero</h3><ul><li><svg class="ico"><use href="#i-check"/></svg>Logotipo y manual de marca</li><li><svg class="ico"><use href="#i-check"/></svg>Papelería y plantillas</li><li><svg class="ico"><use href="#i-check"/></svg>Primer kit de merch marcado</li></ul><a href="https://wa.me/573108114923?text=Hola%2C%20me%20interesa%20el%20plan%20Marca%20desde%20cero%20de%20Magenta%20Lab." target="_blank" rel="noopener" class="btn btn-purple">Quiero este plan</a></article>
+    <article class="pack reveal d1"><span class="combo">Más pedido</span><span class="tagline">Para crecer en digital</span><h3>Marca en redes</h3><ul><li><svg class="ico"><use href="#i-check"/></svg>Estrategia y parrilla mensual</li><li><svg class="ico"><use href="#i-check"/></svg>Diseño de publicaciones y reels</li><li><svg class="ico"><use href="#i-check"/></svg>Edición de video y reportes</li></ul><a href="https://wa.me/573108114923?text=Hola%2C%20me%20interesa%20el%20plan%20Marca%20en%20redes%20de%20Magenta%20Lab." target="_blank" rel="noopener" class="btn btn-white">Quiero este plan</a></article>
+    <article class="pack reveal d2"><span class="tagline">Para lanzar en grande</span><h3>Lanzamiento 360°</h3><ul><li><svg class="ico"><use href="#i-check"/></svg>Landing page de campaña</li><li><svg class="ico"><use href="#i-check"/></svg>Contenido y video de lanzamiento</li><li><svg class="ico"><use href="#i-check"/></svg>Material POP y kits marcados</li></ul><a href="https://wa.me/573108114923?text=Hola%2C%20me%20interesa%20el%20plan%20Lanzamiento%20360%20de%20Magenta%20Lab." target="_blank" rel="noopener" class="btn btn-white">Quiero este plan</a></article>
    </div>
   </div>
  </div>
@@ -1111,8 +1059,8 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
   <div class="footer-top">
    <div class="footer-brand"><img src="logo.svg" alt="Magenta POP"><p>Material POP y artículos promocionales para marcas y retail en toda Colombia.</p></div>
    <div><h4>Producto</h4><ul><li><a href="#categorias">Categorías</a></li><li><a href="#catalogo">Catálogo</a></li><li><a href="#material-pop">Material POP</a></li><li><a href="#descarga">Catálogo PDF</a></li></ul></div>
-   <div><h4>Empresa</h4><ul><li><a href="#servicios">Servicios</a></li><li><a href="#tecnicas">Técnicas de marca</a></li><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#faq">Preguntas frecuentes</a></li><li><a href="#lab" style="color:var(--lab)">Magenta Lab</a></li></ul></div>
-   <div><h4>Contacto</h4><ul><li><a href="mailto:ventas@magentapop.com.co">ventas@magentapop.com.co</a></li><li><a href="tel:+5715550192">+57 (1) 555 0192</a></li><li>Bogotá, Colombia</li></ul></div>
+   <div><h4>Empresa</h4><ul><li><a href="#servicios">Servicios</a></li><li><a href="#trabajos">Trabajos reales</a></li><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#faq">Preguntas frecuentes</a></li><li><a href="#lab" style="color:var(--lab)">Magenta Lab</a></li></ul></div>
+   <div><h4>Contacto</h4><ul><li><a href="mailto:infomagentapop@gmail.com">infomagentapop@gmail.com</a></li><li><a href="tel:+573108114923">+57 310 811 4923</a></li><li>Bogotá, Colombia</li></ul></div>
   </div>
   <div class="footer-giant" aria-hidden="true">Magenta <span>Pop</span></div>
   <div class="footer-bottom"><span>© <span id="year">2026</span> Magenta POP S.A.S. — Todos los derechos reservados.</span><span>Hecho con mucho color en Bogotá.</span></div>
@@ -1127,11 +1075,11 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
  <div class="wa-head"><img src="logo.svg" alt=""><div><b>Magenta POP</b><span>Respondemos rápido</span></div><button id="waClose" aria-label="Cerrar chat">×</button></div>
  <div class="wa-body">
   <div class="wa-bubble">¡Hola! 👋 ¿Listo para poner tu marca en todas partes? Elige una opción:</div>
-  <a class="wa-chip" href="https://wa.me/573001234567?text=Hola%2C%20quiero%20cotizar%20material%20POP%20para%20mi%20empresa." target="_blank" rel="noopener">🛒 Cotizar material POP</a>
-  <a class="wa-chip" href="https://wa.me/573001234567?text=Hola%2C%20quiero%20ver%20el%20cat%C3%A1logo%20completo%20de%20productos%20promocionales." target="_blank" rel="noopener">📖 Recibir el catálogo completo</a>
-  <a class="wa-chip" href="https://wa.me/573001234567?text=Hola%2C%20quiero%20armar%20un%20kit%20corporativo." target="_blank" rel="noopener">🎁 Armar un kit corporativo</a>
-  <a class="wa-chip" href="https://wa.me/573001234567?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20Magenta%20Lab." target="_blank" rel="noopener">🧪 Magenta Lab: diseño y contenido</a>
-  <a class="wa-chip" href="https://wa.me/573001234567?text=Hola%2C%20tengo%20una%20duda%20y%20quiero%20hablar%20con%20un%20asesor." target="_blank" rel="noopener">💬 Hablar con un asesor</a>
+  <a class="wa-chip" href="https://wa.me/573108114923?text=Hola%2C%20quiero%20cotizar%20material%20POP%20para%20mi%20empresa." target="_blank" rel="noopener">🛒 Cotizar material POP</a>
+  <a class="wa-chip" href="https://wa.me/573108114923?text=Hola%2C%20quiero%20ver%20el%20cat%C3%A1logo%20completo%20de%20productos%20promocionales." target="_blank" rel="noopener">📖 Recibir el catálogo completo</a>
+  <a class="wa-chip" href="https://wa.me/573108114923?text=Hola%2C%20quiero%20armar%20un%20kit%20corporativo." target="_blank" rel="noopener">🎁 Armar un kit corporativo</a>
+  <a class="wa-chip" href="https://wa.me/573108114923?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20Magenta%20Lab." target="_blank" rel="noopener">🧪 Magenta Lab: diseño y contenido</a>
+  <a class="wa-chip" href="https://wa.me/573108114923?text=Hola%2C%20tengo%20una%20duda%20y%20quiero%20hablar%20con%20un%20asesor." target="_blank" rel="noopener">💬 Hablar con un asesor</a>
  </div>
 </div>
 
@@ -1139,24 +1087,22 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
  <div class="modal-card"><button class="modal-close" aria-label="Cerrar ficha">×</button><div id="modalBody" style="display:contents"></div></div>
 </div>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto del trabajo" aria-hidden="true">
+ <button class="lb-btn lb-close" id="lbClose" aria-label="Cerrar">×</button>
+ <button class="lb-btn lb-prev" id="lbPrev" aria-label="Foto anterior">‹</button>
+ <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+ <button class="lb-btn lb-next" id="lbNext" aria-label="Foto siguiente">›</button>
+</div>
 <script src="js/catalogo.js"></script>
 <script>
 (function () {
-  var WA = '573001234567';
+  var WA = '573108114923';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   /* ----- Datos ----- */
-  var TECHS = [
-    { name: 'Tampografía', photo: 'img/tecnicas/tampografia.webp', text: 'Un tampón de silicona transfiere la tinta y se adapta a superficies curvas, pequeñas e irregulares con gran precisión.', mat: 'Plástico, PVC, ABS, tritán, acrílico y cartón', area: 'Hasta 5 × 5 cm', key: 'Precisión en piezas pequeñas y curvas' },
-    { name: 'Serigrafía', photo: 'img/tecnicas/serigrafia.webp', text: 'La tinta pasa a través de una malla tensada. Colores sólidos, alta cubierta y excelente rendimiento en grandes cantidades.', mat: 'Cartón, textil, poliéster, cambrel, cuero sintético, yute y PVC', area: 'Según el producto', key: 'Color intenso y durable' },
-    { name: 'Láser de fibra', photo: 'img/tecnicas/laser.webp', text: 'Grabado permanente directamente sobre el material, sin tintas. Un acabado elegante que no se borra con el uso.', mat: 'Metal, aluminio, metal con caucho y acero inoxidable', area: 'Hasta 10 × 10 cm', key: 'Permanente y premium' },
-    { name: 'Sublimación', photo: 'img/tecnicas/sublimacion.webp', text: 'La tinta se convierte en gas y se integra al material. Full color fotográfico, sin relieve y sin desgaste.', mat: 'Poliéster, cerámica, vidrio, aluminio y polialgodón', area: 'Hasta 12 × 12 cm', key: 'Imagen integrada al material' },
-    { name: 'Impresión UV', photo: 'img/tecnicas/uv.webp', text: 'Impresión digital full color curada al instante con luz UV sobre materiales rígidos. Ideal para nombres y diseños personalizados.', mat: 'Plástico, PVC, ABS, poliuretano, cartón, bambú, acrílico, aluminio y metal', area: 'Según el producto', key: 'Full color y personalización' },
-    { name: 'DTF y DTF UV', photo: 'img/tecnicas/dtf-uv.webp', photo2: 'img/tecnicas/dtf.webp', text: 'Películas transferibles full color: DTF para prendas en algodón o poliéster y DTF UV para superficies rígidas.', mat: 'DTF: tela en algodón o poliéster. DTF UV: plástico, PVC, ABS, poliuretano, cartón, bambú, acrílico, aluminio y metal', area: 'Según el producto', key: 'Full color sobre casi cualquier superficie' }
-  ];
   var CATS = [
     { id: 'tecnologia', name: 'Tecnología', icon: 'i-head', desc: 'Audífonos, speakers, pilas, cargadores y rastreadores.' },
     { id: 'boligrafos', name: 'Bolígrafos', icon: 'i-pen', desc: 'Metálicos, plásticos, ecológicos, sets y estuches.' },
@@ -1283,29 +1229,22 @@ a.c-row:hover{background:rgba(255,255,255,.12)}
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeProduct(); });
   renderGrid();
 
-  /* ----- Técnicas ----- */
-  var tabs = $('#techTabs'), panel = $('#techPanel');
-  tabs.innerHTML = TECHS.map(function (t, i) {
-    return '<button class="tech-tab" role="tab" id="tt' + i + '" aria-controls="techPanel" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-i="' + i + '"><span>0' + (i + 1) + '</span>' + esc(t.name) + '</button>';
-  }).join('');
-  function showTech(i) {
-    var t = TECHS[i];
-    $$('.tech-tab').forEach(function (b, j) { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
-    panel.setAttribute('aria-labelledby', 'tt' + i);
-    panel.innerHTML =
-      '<div class="tech-info fade-swap"><span class="eyebrow" style="color:var(--pink)">Técnica 0' + (i + 1) + ' de 06</span><h3 class="big">' + esc(t.name) + '</h3><p>' + esc(t.text) + '</p>' +
-      '<div class="tech-meta"><div style="grid-column:1/-1"><small>Materiales que marcamos</small><b>' + esc(t.mat) + '</b></div><div><small>Área de marca</small><b>' + esc(t.area) + '</b></div><div><small>Su fuerte</small><b>' + esc(t.key) + '</b></div></div>' +
-      '<a href="#contacto" class="btn btn-white" style="width:fit-content;margin-top:6px">Cotizar con ' + esc(t.name.toLowerCase()) + '</a></div>' +
-      '<div class="tech-visual"><div class="tech-photo-wrap fade-swap"><span class="chip">' + esc(t.name) + '</span><div class="tech-photo"><img src="' + t.photo + '" alt="Productos marcados con ' + esc(t.name.toLowerCase()) + '" loading="lazy"></div><img class="logo-stamp" src="logo.svg" alt=""></div></div>';
-  }
-  tabs.addEventListener('click', function (e) { var b = e.target.closest('.tech-tab'); if (b) showTech(+b.dataset.i); });
-  tabs.addEventListener('keydown', function (e) {
-    var cur = +document.activeElement.dataset.i; if (isNaN(cur)) return;
-    var n = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
-    if (!n) return; e.preventDefault();
-    var next = (cur + n + TECHS.length) % TECHS.length; showTech(next); $('#tt' + next).focus();
+
+
+  /* ----- Galería de trabajos ----- */
+  var lb = $('#lightbox'), lbImg = $('#lbImg'), lbCap = $('#lbCap'), works = $$('.work'), lbI = 0, lbLast = null;
+  function lbShow(i) { lbI = (i + works.length) % works.length; var w = works[lbI]; lbImg.src = w.dataset.full; lbImg.alt = w.querySelector('img').alt; lbCap.textContent = w.dataset.cap; }
+  function lbOpen(i) { lbLast = document.activeElement; lbShow(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; $('#lbClose').focus(); }
+  function lbClose() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; if (lbLast) lbLast.focus(); }
+  works.forEach(function (w, i) { w.addEventListener('click', function () { lbOpen(i); }); });
+  $('#lbClose').addEventListener('click', lbClose);
+  $('#lbPrev').addEventListener('click', function () { lbShow(lbI - 1); });
+  $('#lbNext').addEventListener('click', function () { lbShow(lbI + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) lbClose(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') lbClose(); else if (e.key === 'ArrowLeft') lbShow(lbI - 1); else if (e.key === 'ArrowRight') lbShow(lbI + 1);
   });
-  showTech(0);
 
   /* ----- Ticker (duplicar contenido) ----- */
   $$('[data-ticker]').forEach(function (t) { var c = t.innerHTML; t.innerHTML = c + c + c + c; });
