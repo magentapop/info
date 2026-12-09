@@ -109,7 +109,7 @@ function build() {
   // Quiénes somos
   page('about', `
     <span class="eyebrow">Quiénes somos</span>
-    <h2>De la idea<br><em>al punto de venta</em></h2>
+    <h2>Todo lo que<br><em>lleva tu marca</em></h2>
     <p class="lead">Somos tu aliado para todo lo que lleva tu marca: elegimos el producto, diseñamos la aplicación, lo marcamos y lo entregamos donde lo necesites.</p>
     <div class="svc">${SERVICES.map((s, i) => `<div><span>0${i + 1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('')}</div>
     <h4 class="sub">Cómo trabajamos</h4>
