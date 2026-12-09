@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Cuenta de cobro · Magenta POP</title>
+<link rel="icon" href="../logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top"><img src="../logo.svg" alt=""><h1>Cuenta de cobro</h1>
+ <nav><a href="./">Inicio</a><a href="cotizador.html">Cotizador</a><a href="cuenta-cobro.html" class="on">Cuenta de cobro</a><a href="firma.html">Firma de correo</a></nav></header>
+
+<div class="wrap cols">
+ <div style="display:flex;flex-direction:column;gap:16px">
+  <section class="panel">
+   <h2>Mis cuentas de cobro</h2>
+   <div class="f"><select id="hist"><option value="">— Abrir una cuenta guardada —</option></select></div>
+   <div class="btns">
+    <button class="b pur" id="bGuardar">💾 Guardar</button>
+    <button class="b" id="bNueva">＋ Nueva</button>
+    <button class="b" id="bBorrar">🗑 Borrar</button>
+   </div>
+   <div class="f"><label>Crear desde una cotización guardada</label><select id="desdeCot"><option value="">— Elegir cotización —</option></select></div>
+  </section>
+
+  <section class="panel">
+   <h2>Datos</h2>
+   <div class="grid2">
+    <div class="f"><label>Número</label><input data-k="numero"></div>
+    <div class="f"><label>Fecha</label><input data-k="fecha" type="date"></div>
+    <div class="f full"><label>Ciudad</label><input data-k="ciudad"></div>
+    <div class="f full"><label>Cliente (quien paga)</label><textarea data-k="cliente" rows="2" placeholder="CONSORCIO TRANSFORMACIÓN DIGITAL&#10;TRÁNSITO TUNJA 2023"></textarea></div>
+    <div class="f"><label>NIT del cliente</label><input data-k="nit" placeholder="901685096-4"></div>
+    <div class="f"><label>Correo del cliente</label><input data-k="correo" type="email"></div>
+    <div class="f full"><label>Debe a</label><input data-k="debeA"></div>
+    <div class="f full"><label>Cédula de quien cobra</label><input data-k="cc" placeholder="Se guarda solo en este navegador"></div>
+    <div class="f full"><label>Por concepto de</label><input data-k="concepto" placeholder="Compra de sombrillas empresariales."></div>
+   </div>
+  </section>
+
+  <section class="panel">
+   <h2>Productos</h2>
+   <div class="items" id="items"></div>
+   <div class="btns"><button class="b mag" id="bAdd">＋ Agregar ítem</button></div>
+  </section>
+
+  <section class="panel">
+   <h2>Pago y firma</h2>
+   <div class="f"><label>Instrucciones de pago (opcional)</label><textarea data-k="pago" rows="2" placeholder="Déjalo vacío si no quieres incluirlo"></textarea></div>
+   <div class="grid2">
+    <div class="f"><label>Firma: nombre</label><input data-k="firmante"></div>
+    <div class="f"><label>Firma: cargo</label><input data-k="cargoFirma"></div>
+   </div>
+   <div class="f"><label>Imagen de la firma</label>
+    <div class="btns" style="align-items:center">
+     <label class="b pur" style="cursor:pointer">⬆ Cargar firma<input type="file" id="fFirma" accept="image/*" hidden></label>
+     <button class="b" id="bQuitarFirma">Quitar</button>
+     <img id="firmaPrev" alt="" style="height:44px;display:none;background:#fff;border-radius:8px;padding:4px">
+    </div>
+   </div>
+   <p class="hint">La firma y la cédula se guardan solo en este navegador: no quedan en la página ni en internet. Si cambias de computador o de navegador, cárgalas otra vez.</p>
+  </section>
+ </div>
+
+ <div class="preview-wrap">
+  <div class="btns" style="justify-content:center">
+   <button class="b mag" id="bPdf">⬇ Descargar PDF</button>
+   <button class="b pur" id="bMail">✉ Enviar por correo</button>
+  </div>
+  <div id="vista" style="width:100%;max-width:794px"><div class="doc cobro" id="doc"></div></div>
+ </div>
+</div>
+
+<script src="vendor/html2pdf.bundle.min.js"></script>
+<script src="comun.js"></script>
+<script>
+(function () {
+  var $ = MP.$, $$ = MP.$$, esc = MP.esc, C = MP.CONTACTO;
+  var q, logo = '';
+  function consecutivo() { var n = MP.get('consec-cc', 0) + 1; return 'CC-' + new Date().getFullYear() + '-' + String(n).padStart(3, '0'); }
+  function nueva() {
+    var p = MP.get('cobrador', {});
+    return { id: '', numero: consecutivo(), fecha: MP.hoy(), ciudad: 'Bogotá', cliente: '', nit: '', correo: '', debeA: p.debeA || 'LUISA FERNANDA CORREDOR GÓMEZ', cc: p.cc || '',
+      concepto: '', items: [{ img: '', cant: 1, prod: '', unit: 0 }], pago: '', firmante: p.firmante || 'Luisa Fernanda Corredor', cargoFirma: p.cargoFirma || 'Directora Comercial' };
+  }
+  function total() { return q.items.reduce(function (s, it) { return s + MP.num(it.cant) * MP.num(it.unit); }, 0); }
+  function recordar() { MP.set('cobrador', { debeA: q.debeA, cc: q.cc, firmante: q.firmante, cargoFirma: q.cargoFirma }); }
+
+  function pintarCampos() { $$('[data-k]').forEach(function (el) { el.value = q[el.dataset.k] == null ? '' : q[el.dataset.k]; }); }
+  $$('[data-k]').forEach(function (el) { el.addEventListener('input', function () { q[el.dataset.k] = el.value; if (/debeA|cc|firmante|cargoFirma/.test(el.dataset.k)) recordar(); cambio(); }); });
+
+  function pintarItems() {
+    $('#items').innerHTML = q.items.map(function (it, i) {
+      return '<div class="item" data-i="' + i + '"><label class="pic">' + (it.img ? '<img src="' + it.img + '" alt="">' : 'Subir<br>imagen') + '<input type="file" accept="image/*" data-img="' + i + '"></label>' +
+        '<div style="display:flex;flex-direction:column;gap:8px"><div class="row" style="grid-template-columns:80px 1fr"><div class="f"><label>Cantidad</label><input type="number" min="0" data-f="cant" value="' + esc(it.cant) + '"></div>' +
+        '<div class="f"><label>Producto</label><input data-f="prod" value="' + esc(it.prod) + '"></div></div>' +
+        '<div class="row r2"><div class="f"><label>Valor unitario</label><input inputmode="numeric" data-f="unit" value="' + (it.unit ? MP.miles(it.unit) : '') + '" placeholder="0"></div><div class="tot" data-tot>' + MP.money(MP.num(it.cant) * MP.num(it.unit)) + '</div></div></div>' +
+        '<div class="acts">' + (it.img ? '<button class="b sm" data-act="noimg">Quitar imagen</button>' : '') + '<button class="b sm" data-act="del">Eliminar</button></div></div>';
+    }).join('');
+  }
+  $('#items').addEventListener('input', function (e) {
+    var box = e.target.closest('.item'), f = e.target.dataset.f; if (!box || !f) return; var it = q.items[+box.dataset.i];
+    it[f] = f === 'unit' ? MP.num(e.target.value) : e.target.value; if (f === 'unit') e.target.value = it.unit ? MP.miles(it.unit) : '';
+    box.querySelector('[data-tot]').textContent = MP.money(MP.num(it.cant) * MP.num(it.unit)); cambio();
+  });
+  $('#items').addEventListener('change', function (e) { var i = e.target.dataset.img; if (i == null || !e.target.files[0]) return; MP.fileToDataURL(e.target.files[0], 500).then(function (d) { q.items[+i].img = d; pintarItems(); cambio(); }); });
+  $('#items').addEventListener('click', function (e) {
+    var a = e.target.dataset.act; if (!a) return; var i = +e.target.closest('.item').dataset.i;
+    if (a === 'del') q.items.splice(i, 1); if (a === 'noimg') q.items[i].img = '';
+    if (!q.items.length) q.items.push({ img: '', cant: 1, prod: '', unit: 0 }); pintarItems(); cambio();
+  });
+  $('#bAdd').addEventListener('click', function () { q.items.push({ img: '', cant: 1, prod: '', unit: 0 }); pintarItems(); cambio(); });
+
+  /* firma */
+  function pintarFirma() { var f = MP.get('firma', ''); $('#firmaPrev').src = f; $('#firmaPrev').style.display = f ? 'block' : 'none'; }
+  $('#fFirma').addEventListener('change', function () {
+    var f = this.files[0]; if (!f) return; this.value = '';
+    var r = new FileReader(); r.onload = function () { MP.firmaTransparente(r.result).then(function (d) { MP.set('firma', d); pintarFirma(); render(); MP.toast('Firma guardada en este navegador'); }); }; r.readAsDataURL(f);
+  });
+  $('#bQuitarFirma').addEventListener('click', function () { MP.set('firma', ''); pintarFirma(); render(); });
+
+  function render() {
+    var firma = MP.get('firma', ''), t = total();
+    var cli = esc(q.cliente || 'NOMBRE DEL CLIENTE').replace(/\n/g, '<br>');
+    $('#doc').innerHTML =
+      '<div class="d-head"><img src="' + (logo || '../logo.svg') + '" alt=""><div class="t"><h1>Cuenta de cobro</h1></div><div class="meta"><b>' + esc(q.numero) + '</b></div></div>' +
+      '<div class="d-body">' +
+      '<div class="place">' + esc(q.ciudad) + ', ' + esc(MP.fechaLarga(q.fecha)) + '</div>' +
+      '<div class="block"><b>' + cli + '</b>' + (q.nit ? '<br>NIT. ' + esc(q.nit) : '') + '</div>' +
+      '<div class="block"><span class="k">Debe a</span><b>' + esc(q.debeA) + '</b>' + (q.cc ? '<br>CC. ' + esc(q.cc) : '') + '</div>' +
+      '<div class="sum"><span class="block"><span class="k">La suma de</span></span><b>' + esc(MP.letras(t)) + '</b><strong>' + MP.money(t) + '</strong></div>' +
+      (q.concepto ? '<div class="concept"><b style="color:#FF0068">POR CONCEPTO DE:</b> ' + esc(q.concepto) + '</div>' : '') +
+      '<table><thead><tr><th style="width:80px">Cantidad</th><th>Producto</th><th style="width:110px">Vr. unitario</th><th style="width:120px">Valor</th><th style="width:130px">Imagen</th></tr></thead><tbody>' +
+      q.items.map(function (it) { return '<tr><td><b>' + esc(it.cant) + '</b></td><td class="c"><b>' + esc(it.prod) + '</b></td><td class="n">' + MP.money(it.unit) + '</td><td class="n"><b>' + MP.money(MP.num(it.cant) * MP.num(it.unit)) + '</b></td><td class="im">' + (it.img ? '<img src="' + it.img + '" alt="">' : '') + '</td></tr>'; }).join('') +
+      '</tbody></table>' +
+      (q.pago ? '<div class="cond">' + esc(q.pago) + '</div>' : '') +
+      '<div class="sign"><span style="margin-bottom:6px">Atentamente,</span>' + (firma ? '<img src="' + firma + '" alt="">' : '<div style="height:50px"></div>') + '<div class="line"><b>' + esc(q.firmante) + '</b><br><span>' + esc(q.cargoFirma) + ' · Magenta POP</span></div></div>' +
+      '</div><div class="d-foot"><span><b>WhatsApp</b> ' + C.whatsapp + '</span><span><b>Correo</b> ' + C.correo + '</span><span><b>IG</b> ' + C.instagram + '</span><span>' + C.web + '</span></div>';
+    ajustar && ajustar();
+  }
+  var ajustar = null, tR;
+  function cambio() { MP.set('borrador-cc', q); clearTimeout(tR); tR = setTimeout(render, 120); }
+
+  function hist() { return MP.get('cuentas', []); }
+  function pintarHist() {
+    $('#hist').innerHTML = '<option value="">— Abrir una cuenta guardada —</option>' + hist().map(function (h) { return '<option value="' + h.id + '"' + (h.id === q.id ? ' selected' : '') + '>' + esc(h.numero + ' · ' + (h.cliente || 'Sin cliente').split('\n')[0] + ' · ' + MP.money(h.total)) + '</option>'; }).join('');
+    $('#desdeCot').innerHTML = '<option value="">— Elegir cotización —</option>' + MP.get('cotizaciones', []).map(function (h) { return '<option value="' + h.id + '">' + esc(h.numero + ' · ' + (h.cliente || '') + ' · ' + MP.money(h.total)) + '</option>'; }).join('');
+  }
+  function cargar(d) { q = d; pintarCampos(); pintarItems(); render(); MP.set('borrador-cc', q); pintarHist(); }
+  $('#hist').addEventListener('change', function () { var v = this.value, h = hist().filter(function (x) { return x.id === v; })[0]; if (h) cargar(JSON.parse(JSON.stringify(h.data))); });
+  $('#desdeCot').addEventListener('change', function () {
+    var v = this.value, h = MP.get('cotizaciones', []).filter(function (x) { return x.id === v; })[0]; if (!h) return;
+    var c = h.data, n = nueva();
+    n.cliente = c.cliente; n.nit = c.nit; n.correo = c.correo; n.ciudad = c.ciudad || n.ciudad;
+    n.items = c.items.map(function (it) { return { img: it.img, cant: it.cant, prod: it.concepto, unit: it.unit }; });
+    n.concepto = 'Compra de ' + c.items.map(function (it) { return String(it.concepto).replace(/\s*\(.*?\)\s*/g, '').toLowerCase(); }).join(', ') + ' (cotización ' + c.numero + ').';
+    cargar(n); this.value = ''; MP.toast('Cuenta creada desde ' + c.numero);
+  });
+  $('#bGuardar').addEventListener('click', function () {
+    var list = hist(); if (!q.id) { q.id = 'k' + Date.now(); MP.set('consec-cc', MP.get('consec-cc', 0) + 1); }
+    var rec = { id: q.id, numero: q.numero, cliente: q.cliente, total: total(), data: q };
+    var i = list.findIndex(function (x) { return x.id === q.id; }); if (i > -1) list[i] = rec; else list.unshift(rec);
+    if (MP.set('cuentas', list)) { MP.toast('Cuenta de cobro guardada'); MP.set('borrador-cc', q); pintarHist(); }
+  });
+  $('#bNueva').addEventListener('click', function () { if (confirm('¿Empezar una cuenta nueva? Lo que no hayas guardado se pierde.')) cargar(nueva()); });
+  $('#bBorrar').addEventListener('click', function () { if (!q.id) return MP.toast('Esta cuenta no está guardada'); if (!confirm('¿Borrar ' + q.numero + '?')) return; MP.set('cuentas', hist().filter(function (x) { return x.id !== q.id; })); cargar(nueva()); });
+
+  function nombrePdf() { return 'Cuenta-de-cobro-' + MP.slug(q.numero) + (q.cliente ? '-' + MP.slug(q.cliente.split('\n')[0]) : '') + '.pdf'; }
+  function conPdf(btn, fn) {
+    btn.disabled = true; var t = btn.textContent; btn.textContent = 'Generando…'; render();
+    MP.pdf($('#doc'), nombrePdf()).then(fn).catch(function (e) { console.error(e); MP.toast('No se pudo generar el PDF'); }).then(function () { btn.disabled = false; btn.textContent = t; });
+  }
+  $('#bPdf').addEventListener('click', function () { conPdf(this, function (b) { MP.descargar(b, nombrePdf()); }); });
+  $('#bMail').addEventListener('click', function () {
+    conPdf(this, function (b) {
+      var cuerpo = 'Buen día,\n\nAdjuntamos la cuenta de cobro ' + q.numero + ' por valor de ' + MP.money(total()) + (q.concepto ? ', por concepto de: ' + q.concepto : '.') + '\n\nQuedamos atentos.\n\n' + q.firmante + '\n' + q.cargoFirma + ' · Magenta POP\nWhatsApp ' + C.whatsapp;
+      return MP.enviarPorCorreo(b, nombrePdf(), q.correo, 'Cuenta de cobro ' + q.numero + ' · Magenta POP', cuerpo);
+    });
+  });
+
+  q = MP.get('borrador-cc', null) || nueva();
+  pintarCampos(); pintarItems(); pintarHist(); pintarFirma();
+  ajustar = MP.ajustarVista($('#doc'), $('#vista')); render();
+  MP.logoPNG().then(function (d) { logo = d; render(); });
+})();
+</script>
+</body>
+</html>

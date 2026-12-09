@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Firma de correo · Magenta POP</title>
+<link rel="icon" href="../logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+.sig-box{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:30px;width:100%;max-width:720px;overflow:auto}
+.steps-help{font-size:13.5px;line-height:1.6;color:var(--muted)}
+.steps-help b{color:var(--xdk)}
+</style>
+</head>
+<body>
+<header class="top"><img src="../logo.svg" alt=""><h1>Firma de correo</h1>
+ <nav><a href="./">Inicio</a><a href="cotizador.html">Cotizador</a><a href="cuenta-cobro.html">Cuenta de cobro</a><a href="firma.html" class="on">Firma de correo</a></nav></header>
+
+<div class="wrap cols">
+ <section class="panel">
+  <h2>Tus datos</h2>
+  <div class="grid2">
+   <div class="f full"><label>Nombre completo</label><input data-k="nombre" placeholder="Luisa Fernanda Corredor"></div>
+   <div class="f full"><label>Cargo</label><input data-k="cargo" placeholder="Directora Comercial"></div>
+   <div class="f"><label>Celular / WhatsApp</label><input data-k="cel" placeholder="310 811 4923"></div>
+   <div class="f"><label>Teléfono fijo (opcional)</label><input data-k="fijo"></div>
+   <div class="f full"><label>Correo</label><input data-k="correo" type="email" placeholder="infomagentapop@gmail.com"></div>
+   <div class="f full"><label>Frase (opcional)</label><input data-k="frase" placeholder="Tu marca, en las manos de todos"></div>
+  </div>
+  <p class="hint">Tus datos se guardan en este navegador para la próxima vez. El nombre y el cargo también se usan como asesor en el cotizador.</p>
+  <div class="btns"><button class="b mag" id="bCopy">📋 Copiar firma</button><button class="b" id="bHtml">Copiar código HTML</button></div>
+  <div class="steps-help">
+   <p><b>Gmail:</b> Configuración (⚙) → Ver toda la configuración → General → Firma → Crear → pega con Ctrl+V (o Cmd+V) → Guardar cambios al final de la página.</p>
+   <p><b>Outlook:</b> Configuración → Correo → Redactar y responder → Firma de correo → pega → Guardar.</p>
+   <p><b>Celular (app de Gmail):</b> la app solo acepta texto; configura la firma desde el computador y se usará también al escribir desde la web.</p>
+  </div>
+ </section>
+ <div class="preview-wrap" style="align-items:stretch">
+  <h2 style="font-size:16px;color:var(--purple);text-transform:uppercase">Vista previa</h2>
+  <div class="sig-box" id="sigBox"></div>
+ </div>
+</div>
+
+<script src="comun.js"></script>
+<script>
+(function () {
+  var $ = MP.$, $$ = MP.$$, esc = MP.esc, C = MP.CONTACTO;
+  var BASE = 'https://magentapop.github.io/info/';
+  var d = MP.get('perfil', { nombre: '', cargo: '', cel: C.whatsapp, fijo: '', correo: C.correo, frase: 'Tu marca, en las manos de todos' });
+  $$('[data-k]').forEach(function (el) { el.value = d[el.dataset.k] || ''; el.addEventListener('input', function () { d[el.dataset.k] = el.value; MP.set('perfil', d); render(); }); });
+
+  function tel(s) { return String(s || '').replace(/[^\d+]/g, ''); }
+  function html() {
+    var P = '#6B2B85', M = '#FF0068', G = '#6E5A78', F = "font-family:Arial,Helvetica,sans-serif;";
+    var wa = tel(d.cel); if (wa && wa.charAt(0) !== '+' && wa.length === 10) wa = '57' + wa;
+    var row = function (k, v, href) { return v ? '<tr><td style="' + F + 'font-size:12px;color:' + M + ';font-weight:bold;padding:1px 8px 1px 0;">' + k + '</td><td style="' + F + 'font-size:12px;color:' + G + ';padding:1px 0;">' + (href ? '<a href="' + href + '" style="color:' + G + ';text-decoration:none;">' + esc(v) + '</a>' : esc(v)) + '</td></tr>' : ''; };
+    return '<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;' + F + '"><tr>' +
+      '<td style="padding:0 18px 0 0;vertical-align:middle;"><a href="' + BASE + '"><img src="' + BASE + 'img/logo-firma.png" width="96" height="96" alt="Magenta POP" style="display:block;border:0;width:96px;height:96px;"></a></td>' +
+      '<td style="border-left:3px solid ' + M + ';padding:0 0 0 18px;vertical-align:middle;">' +
+      '<div style="' + F + 'font-size:17px;font-weight:bold;color:' + P + ';line-height:1.2;">' + esc(d.nombre || 'Tu nombre') + '</div>' +
+      '<div style="' + F + 'font-size:13px;color:' + M + ';font-weight:bold;margin:2px 0 8px;">' + esc(d.cargo || 'Tu cargo') + ' · Magenta POP</div>' +
+      '<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">' +
+      row('WhatsApp', d.cel, wa ? 'https://wa.me/' + wa : '') + row('Teléfono', d.fijo, 'tel:' + tel(d.fijo)) + row('Correo', d.correo, 'mailto:' + d.correo) +
+      row('Web', C.web, BASE) + row('Instagram', C.instagram, 'https://www.instagram.com/magenta_pop/') + '</table>' +
+      (d.frase ? '<div style="' + F + 'font-size:11px;color:' + P + ';font-style:italic;margin-top:8px;">' + esc(d.frase) + '</div>' : '') +
+      '</td></tr></table>';
+  }
+  function render() { $('#sigBox').innerHTML = html(); }
+
+  function copiarRico() {
+    var h = html(), plain = $('#sigBox').innerText;
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      return navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([h], { type: 'text/html' }), 'text/plain': new Blob([plain], { type: 'text/plain' }) })]);
+    }
+    var r = document.createRange(); r.selectNodeContents($('#sigBox')); var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    var ok = document.execCommand('copy'); s.removeAllRanges(); return ok ? Promise.resolve() : Promise.reject();
+  }
+  $('#bCopy').addEventListener('click', function () { copiarRico().then(function () { MP.toast('Firma copiada: pégala en tu correo'); }, function () { MP.toast('Selecciona la firma y cópiala con Ctrl+C'); }); });
+  $('#bHtml').addEventListener('click', function () { navigator.clipboard.writeText(html()).then(function () { MP.toast('Código HTML copiado'); }); });
+  render();
+})();
+</script>
+</body>
+</html>

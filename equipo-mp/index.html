@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Herramientas · Magenta POP</title>
+<link rel="icon" href="../logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+.hero{padding:50px 24px 10px;max-width:1100px;margin:0 auto}
+.hero h2{font-size:40px;font-weight:900;text-transform:uppercase;color:var(--purple);line-height:1}
+.hero h2 em{font-style:normal;color:var(--mag)}
+.hero p{color:var(--muted);margin-top:10px}
+.cards{max-width:1100px;margin:0 auto;padding:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:26px;text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-4px);box-shadow:8px 8px 0 var(--mag);border-color:var(--purple)}
+.card .ic{font-size:40px}
+.card h3{font-size:20px;font-weight:900;text-transform:uppercase;color:var(--purple)}
+.card p{color:var(--muted);font-size:14px;line-height:1.5}
+.note{max-width:1100px;margin:0 auto;padding:0 24px 40px;font-size:13px;color:var(--muted);line-height:1.6}
+@media (max-width:800px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><img src="../logo.svg" alt=""><h1>Herramientas del equipo</h1>
+ <nav><a href="./" class="on">Inicio</a><a href="cotizador.html">Cotizador</a><a href="cuenta-cobro.html">Cuenta de cobro</a><a href="firma.html">Firma de correo</a></nav></header>
+<div class="hero"><h2>Hola, <em>equipo Magenta</em></h2><p>Herramientas internas. Esta página no aparece en el sitio público.</p></div>
+<div class="cards">
+ <a class="card" href="cotizador.html"><span class="ic">🧾</span><h3>Cotizador</h3><p>Arma cotizaciones con fotos del catálogo, descarga el PDF, envíalo por correo y exporta o importa Excel.</p></a>
+ <a class="card" href="cuenta-cobro.html"><span class="ic">💳</span><h3>Cuenta de cobro</h3><p>Genera la cuenta de cobro con el valor en letras y tu firma, lista para enviar por correo.</p></a>
+ <a class="card" href="firma.html"><span class="ic">✍️</span><h3>Firma de correo</h3><p>Escribe tus datos y copia la firma con el logo para pegarla en Gmail u Outlook.</p></a>
+</div>
+<p class="note">Lo que guardas aquí (cotizaciones, cuentas, firma y cédula) queda solo en este navegador. Si borras los datos del navegador o cambias de equipo, no se verán. Para tener una copia, exporta las cotizaciones a Excel y guarda los PDF.</p>
+</body>
+</html>

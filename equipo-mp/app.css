@@ -1,0 +1,108 @@
+/* Herramientas internas Magenta POP */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--purple:#6B2B85;--pdk:#3D1250;--xdk:#22082D;--mag:#FF0068;--pink:#FF7AB6;--lav:#F3E8F8;--line:#EADCF0;--muted:#6E5A78;--bg:#FBF6FD;--ok:#1FA463}
+html,body{font-family:Rubik,system-ui,sans-serif;color:var(--xdk);background:var(--bg)}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{background:linear-gradient(120deg,var(--pdk),var(--purple));color:#fff;padding:14px 24px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:20}
+.top img{height:46px}
+.top h1{font-size:20px;font-weight:800}
+.top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.12)}
+.top nav a.on{background:var(--mag)}
+.wrap{max-width:1500px;margin:0 auto;padding:24px}
+.cols{display:grid;grid-template-columns:minmax(380px,520px) 1fr;gap:24px;align-items:start}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.panel h2{font-size:16px;font-weight:800;color:var(--purple);text-transform:uppercase}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f{display:flex;flex-direction:column;gap:5px}
+.f.full{grid-column:1/-1}
+.f label{font-size:12px;font-weight:700;color:var(--muted)}
+.f input,.f select,.f textarea{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);width:100%}
+.f textarea{resize:vertical;min-height:64px}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--purple);background:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.b{border:0;cursor:pointer;border-radius:99px;padding:10px 16px;font-weight:700;font-size:14px;background:var(--lav);color:var(--purple);display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.b:hover{filter:brightness(.96)}
+.b.mag{background:var(--mag);color:#fff}
+.b.pur{background:var(--purple);color:#fff}
+.b.ok{background:var(--ok);color:#fff}
+.b.sm{padding:6px 10px;font-size:12px}
+.b[disabled]{opacity:.5;cursor:wait}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.45}
+.items{display:flex;flex-direction:column;gap:12px}
+.item{border:1.5px solid var(--line);border-radius:16px;padding:12px;display:grid;grid-template-columns:84px 1fr;gap:12px;background:var(--bg)}
+.item .pic{width:84px;height:84px;border-radius:12px;background:#fff;border:1.5px dashed #D7C2E0;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;font-size:11px;color:var(--muted);text-align:center;position:relative}
+.item .pic img{width:100%;height:100%;object-fit:contain}
+.item .pic input{display:none}
+.item .row{display:grid;grid-template-columns:70px 70px 1fr;gap:8px}
+.item .row.r2{grid-template-columns:1fr auto}
+.item .tot{font-weight:800;color:var(--purple);align-self:center}
+.item .acts{display:flex;gap:4px;justify-content:flex-end;grid-column:1/-1}
+.preview-wrap{position:sticky;top:90px;max-height:calc(100vh - 100px);overflow:auto;display:flex;flex-direction:column;gap:12px;align-items:center;padding-bottom:20px}
+.preview-scale{transform-origin:top center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--xdk);color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;z-index:99;transition:transform .3s ease}
+.toast.show{transform:translateX(-50%)}
+.modal{position:fixed;inset:0;background:rgba(34,8,45,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.open{display:flex}
+.modal .box{background:#fff;border-radius:20px;width:min(720px,100%);max-height:86vh;display:flex;flex-direction:column;overflow:hidden}
+.modal .box header{padding:16px 18px;display:flex;gap:10px;align-items:center;border-bottom:1.5px solid var(--line)}
+.modal .box header input{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.modal .list{overflow:auto;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.modal .list button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:8px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px}
+.modal .list button:hover{border-color:var(--mag)}
+.modal .list img{width:100%;aspect-ratio:1;object-fit:contain}
+.modal .list b{font-size:12.5px;line-height:1.2}
+.modal .list small{font-size:11px;color:var(--mag);font-weight:700}
+
+/* ----- Documento (cotización / cuenta de cobro) ----- */
+.doc{width:794px;min-height:1123px;background:#fff;color:#22082D;font-family:Rubik,sans-serif;position:relative;box-shadow:0 20px 50px rgba(61,18,80,.18);display:flex;flex-direction:column}
+.doc .d-head{background:linear-gradient(120deg,#3D1250,#6B2B85);color:#fff;padding:30px 44px;display:flex;align-items:center;gap:24px;position:relative;overflow:hidden}
+.doc .d-head::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#FF0068;right:-70px;top:-120px}
+.doc .d-head img{height:92px;position:relative;z-index:1}
+.doc .d-head .t{flex:1;position:relative;z-index:1}
+.doc .d-head h1{font-size:34px;font-weight:900;text-transform:uppercase;line-height:1}
+.doc .d-head .meta{position:relative;z-index:1;text-align:right;font-size:12.5px;line-height:1.6}
+.doc .d-head .meta b{font-size:16px}
+.doc .d-body{padding:28px 44px;flex:1;display:flex;flex-direction:column;gap:20px}
+.doc .client{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;font-size:13px;border-left:5px solid #FF0068;padding:4px 0 4px 16px}
+.doc .client .k{font-size:10.5px;font-weight:800;color:#FF0068;text-transform:uppercase}
+.doc .client .name{grid-column:1/-1;font-size:20px;font-weight:800;color:#6B2B85}
+.doc table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+.doc thead th{background:#6B2B85;color:#fff;font-weight:800;font-size:10.5px;text-transform:uppercase;padding:9px 8px;text-align:center}
+.doc thead th:first-child{border-radius:10px 0 0 10px}
+.doc thead th:last-child{border-radius:0 10px 10px 0}
+.doc tbody td{padding:10px 8px;border-bottom:1.5px solid #EADCF0;vertical-align:middle;text-align:center}
+.doc tbody tr{page-break-inside:avoid;break-inside:avoid}
+.doc td.c{text-align:left;line-height:1.4}
+.doc td.c b{display:block;color:#6B2B85;font-size:13px}
+.doc td.n{text-align:right;white-space:nowrap}
+.doc td.im img{width:92px;height:80px;object-fit:contain;display:block;margin:0 auto}
+.doc .totals{display:flex;justify-content:flex-end}
+.doc .totals div{background:#FF0068;color:#fff;border-radius:14px;padding:12px 22px;display:flex;gap:30px;align-items:center;font-weight:800}
+.doc .totals span{font-size:12px;text-transform:uppercase}
+.doc .totals b{font-size:24px}
+.doc .totals .sub{background:#F3E8F8;color:#6B2B85;margin-right:10px}
+.doc .totals .sub b{font-size:16px}
+.doc .cond{background:#FBF6FD;border:1.5px solid #EADCF0;border-radius:14px;padding:14px 18px;font-size:11.5px;line-height:1.55;color:#4A3A52;white-space:pre-line}
+.doc .cond h4{font-size:11px;color:#6B2B85;text-transform:uppercase;margin-bottom:4px}
+.doc .sign{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:13px;margin-top:6px}
+.doc .sign img{height:64px;margin-bottom:-6px}
+.doc .sign .line{width:230px;border-top:1.5px solid #22082D;margin-top:4px;padding-top:6px}
+.doc .sign b{font-size:14px}
+.doc .sign span{color:#6E5A78}
+.doc .d-foot{background:#22082D;color:#fff;padding:14px 44px;display:flex;justify-content:space-between;gap:14px;font-size:11.5px;font-weight:600}
+.doc .d-foot b{color:#FF7AB6}
+/* cuenta de cobro */
+.doc.cobro .d-body{gap:16px;font-size:14px}
+.doc.cobro .place{font-size:13.5px}
+.doc.cobro .block{text-align:center;line-height:1.55}
+.doc.cobro .block .k{display:block;font-size:11px;font-weight:800;color:#FF0068;text-transform:uppercase;letter-spacing:0}
+.doc.cobro .block b{font-size:16px;color:#6B2B85}
+.doc.cobro .sum{background:#F3E8F8;border-radius:16px;padding:14px 20px;text-align:center}
+.doc.cobro .sum b{display:block;font-size:15px;color:#22082D}
+.doc.cobro .sum strong{display:block;font-size:26px;color:#FF0068;font-weight:900}
+.doc.cobro .concept{text-align:center;font-size:13.5px}
+
+@media (max-width:1100px){.cols{grid-template-columns:1fr}.preview-wrap{position:static}}
+@media (max-width:560px){.wrap{padding:12px}.grid2{grid-template-columns:1fr}.top{flex-wrap:wrap}.top nav{margin-left:0}}

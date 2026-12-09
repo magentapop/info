@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Cotizador · Magenta POP</title>
+<link rel="icon" href="../logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top"><img src="../logo.svg" alt=""><h1>Cotizador</h1>
+ <nav><a href="./">Inicio</a><a href="cotizador.html" class="on">Cotizador</a><a href="cuenta-cobro.html">Cuenta de cobro</a><a href="firma.html">Firma de correo</a></nav></header>
+
+<div class="wrap cols">
+ <div style="display:flex;flex-direction:column;gap:16px">
+  <section class="panel">
+   <h2>Mis cotizaciones</h2>
+   <div class="f"><select id="hist"><option value="">— Abrir una cotización guardada —</option></select></div>
+   <div class="btns">
+    <button class="b pur" id="bGuardar">💾 Guardar</button>
+    <button class="b" id="bNueva">＋ Nueva</button>
+    <button class="b" id="bDuplicar">⧉ Duplicar</button>
+    <button class="b" id="bBorrar">🗑 Borrar</button>
+   </div>
+  </section>
+
+  <section class="panel">
+   <h2>Cliente</h2>
+   <div class="grid2">
+    <div class="f full"><label>Señores (empresa o persona)</label><input data-k="cliente" placeholder="Global Services Inmobiliaria S.A.S."></div>
+    <div class="f"><label>NIT / CC</label><input data-k="nit"></div>
+    <div class="f"><label>Contacto</label><input data-k="contacto" placeholder="Nombre de quien pide"></div>
+    <div class="f"><label>Correo del cliente</label><input data-k="correo" type="email"></div>
+    <div class="f"><label>Ciudad</label><input data-k="ciudad" placeholder="Bogotá"></div>
+   </div>
+  </section>
+
+  <section class="panel">
+   <h2>Datos de la cotización</h2>
+   <div class="grid2">
+    <div class="f"><label>Número</label><input data-k="numero"></div>
+    <div class="f"><label>Fecha</label><input data-k="fecha" type="date"></div>
+    <div class="f"><label>Validez (días)</label><input data-k="validez" type="number" min="1"></div>
+    <div class="f"><label>Columna «Días»</label><select data-k="verDias"><option value="1">Mostrar</option><option value="0">Ocultar</option></select></div>
+   </div>
+  </section>
+
+  <section class="panel">
+   <h2>Productos</h2>
+   <div class="items" id="items"></div>
+   <div class="btns"><button class="b mag" id="bAdd">＋ Agregar ítem</button><button class="b pur" id="bCat">🔎 Desde el catálogo</button></div>
+   <p class="hint">Toca el recuadro de la imagen para subir una foto. «Días» es la columna «No. DÍA» de tu formato (por ejemplo, días de producción).</p>
+  </section>
+
+  <section class="panel">
+   <h2>Condiciones y asesor</h2>
+   <div class="f"><label>Condiciones de pago</label><textarea data-k="condiciones" rows="5"></textarea></div>
+   <div class="grid2">
+    <div class="f"><label>Asesor</label><input data-k="asesor"></div>
+    <div class="f"><label>Cargo</label><input data-k="cargo"></div>
+    <div class="f full"><label>Firma en la cotización</label><select data-k="conFirma"><option value="0">Sin firma (solo nombre)</option><option value="1">Con la firma guardada</option></select></div>
+   </div>
+   <p class="hint">La firma se carga una sola vez en la herramienta <a href="cuenta-cobro.html">Cuenta de cobro</a> y queda guardada solo en este navegador.</p>
+  </section>
+
+  <section class="panel">
+   <h2>Excel</h2>
+   <div class="btns">
+    <button class="b ok" id="bXls">⬇ Exportar a Excel</button>
+    <label class="b" style="cursor:pointer">⬆ Importar Excel<input type="file" id="fXls" accept=".xlsx" hidden></label>
+   </div>
+   <p class="hint">Exporta la cotización con el mismo formato de tu Excel (fórmulas, fotos y logo). Puedes editarla en Excel e importarla de nuevo; también lee tus Excel anteriores si tienen las columnas CANTIDAD, CONCEPTO, VR. UNITARIO e IMAGEN.</p>
+  </section>
+ </div>
+
+ <div class="preview-wrap">
+  <div class="btns" style="justify-content:center">
+   <button class="b mag" id="bPdf">⬇ Descargar PDF</button>
+   <button class="b pur" id="bMail">✉ Enviar por correo</button>
+  </div>
+  <div id="vista" style="width:100%;max-width:794px"><div class="doc" id="doc"></div></div>
+ </div>
+</div>
+
+<div class="modal" id="catModal"><div class="box">
+ <header><input id="catQ" placeholder="Buscar producto o referencia (termo, TE-651…)"><button class="b" id="catX">Cerrar</button></header>
+ <div class="list" id="catList"></div>
+</div></div>
+
+<script src="../js/catalogo.js"></script>
+<script src="vendor/html2pdf.bundle.min.js"></script>
+<script src="vendor/exceljs.min.js"></script>
+<script src="comun.js"></script>
+<script>
+(function () {
+  var $ = MP.$, $$ = MP.$$, esc = MP.esc, C = MP.CONTACTO;
+  var DEF_COND = 'CONDICIONES DE PAGO: 50% para iniciar producción y 50% restante a la entrega del producto.\nPuedes abonar o pagar el valor total por Nequi o Daviplata. Escríbenos y luego envía el comprobante al correo ' + C.correo + ' o al WhatsApp ' + C.whatsapp + '.';
+  var q, logo = '';
+
+  function consecutivo() { var n = MP.get('consec-cot', 0) + 1; return 'COT-' + new Date().getFullYear() + '-' + String(n).padStart(3, '0'); }
+  function nueva() {
+    var perfil = MP.get('perfil', {});
+    return { id: '', numero: consecutivo(), fecha: MP.hoy(), validez: 30, verDias: '1', cliente: '', nit: '', contacto: '', correo: '', ciudad: 'Bogotá',
+      items: [{ img: '', cant: 1, dias: 1, concepto: '', detalle: '', unit: 0 }], condiciones: DEF_COND,
+      asesor: perfil.nombre || 'Luisa Fernanda Corredor', cargo: perfil.cargo || 'Directora Comercial', conFirma: '0' };
+  }
+  function total() { return q.items.reduce(function (s, it) { return s + MP.num(it.cant) * MP.num(it.unit); }, 0); }
+
+  /* ----- formulario ----- */
+  function pintarCampos() { $$('[data-k]').forEach(function (el) { el.value = q[el.dataset.k] == null ? '' : q[el.dataset.k]; }); }
+  $$('[data-k]').forEach(function (el) { el.addEventListener('input', function () { q[el.dataset.k] = el.value; cambio(); }); });
+
+  function pintarItems() {
+    $('#items').innerHTML = q.items.map(function (it, i) {
+      return '<div class="item" data-i="' + i + '">' +
+        '<label class="pic">' + (it.img ? '<img src="' + it.img + '" alt="">' : 'Subir<br>imagen') + '<input type="file" accept="image/*" data-img="' + i + '"></label>' +
+        '<div style="display:flex;flex-direction:column;gap:8px">' +
+        '<div class="row"><div class="f"><label>Cantidad</label><input type="number" min="0" data-f="cant" value="' + esc(it.cant) + '"></div>' +
+        '<div class="f"><label>Días</label><input type="number" min="0" data-f="dias" value="' + esc(it.dias) + '"></div>' +
+        '<div class="f"><label>Producto / concepto</label><input data-f="concepto" value="' + esc(it.concepto) + '"></div></div>' +
+        '<div class="f"><label>Detalle (marca, colores, empaque…)</label><textarea rows="2" data-f="detalle">' + esc(it.detalle) + '</textarea></div>' +
+        '<div class="row r2"><div class="f"><label>Valor unitario</label><input inputmode="numeric" data-f="unit" value="' + (it.unit ? MP.miles(it.unit) : '') + '" placeholder="0"></div>' +
+        '<div class="tot" data-tot>' + MP.money(MP.num(it.cant) * MP.num(it.unit)) + '</div></div></div>' +
+        '<div class="acts">' + (it.img ? '<button class="b sm" data-act="noimg">Quitar imagen</button>' : '') + '<button class="b sm" data-act="up">↑</button><button class="b sm" data-act="down">↓</button><button class="b sm" data-act="del">Eliminar</button></div></div>';
+    }).join('');
+  }
+  $('#items').addEventListener('input', function (e) {
+    var box = e.target.closest('.item'), f = e.target.dataset.f; if (!box || !f) return;
+    var it = q.items[+box.dataset.i];
+    it[f] = f === 'unit' ? MP.num(e.target.value) : e.target.value;
+    if (f === 'unit') { var pos = e.target.value.length; e.target.value = it.unit ? MP.miles(it.unit) : ''; }
+    box.querySelector('[data-tot]').textContent = MP.money(MP.num(it.cant) * MP.num(it.unit));
+    cambio();
+  });
+  $('#items').addEventListener('change', function (e) {
+    var i = e.target.dataset.img; if (i == null || !e.target.files[0]) return;
+    MP.fileToDataURL(e.target.files[0], 500).then(function (d) { q.items[+i].img = d; pintarItems(); cambio(); });
+  });
+  $('#items').addEventListener('click', function (e) {
+    var a = e.target.dataset.act; if (!a) return; var i = +e.target.closest('.item').dataset.i;
+    if (a === 'del') q.items.splice(i, 1);
+    if (a === 'noimg') q.items[i].img = '';
+    if (a === 'up' && i > 0) q.items.splice(i - 1, 0, q.items.splice(i, 1)[0]);
+    if (a === 'down' && i < q.items.length - 1) q.items.splice(i + 1, 0, q.items.splice(i, 1)[0]);
+    if (!q.items.length) q.items.push({ img: '', cant: 1, dias: 1, concepto: '', detalle: '', unit: 0 });
+    pintarItems(); cambio();
+  });
+  $('#bAdd').addEventListener('click', function () { q.items.push({ img: '', cant: 1, dias: 1, concepto: '', detalle: '', unit: 0 }); pintarItems(); cambio(); });
+
+  /* ----- catálogo ----- */
+  var CAT = window.CATALOGO || [];
+  function pintarCat() {
+    var t = $('#catQ').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    var list = CAT.filter(function (p) { return !t || (p.n + ' ' + p.r + ' ' + p.d).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').indexOf(t) > -1; }).slice(0, 60);
+    $('#catList').innerHTML = list.map(function (p) { return '<button data-p="' + CAT.indexOf(p) + '"><img src="../' + p.i + '" alt="" loading="lazy">' + (p.r ? '<small>' + esc(p.r) + '</small>' : '') + '<b>' + esc(p.n) + '</b></button>'; }).join('') || '<p class="hint">Sin resultados.</p>';
+  }
+  $('#bCat').addEventListener('click', function () { $('#catModal').classList.add('open'); pintarCat(); $('#catQ').focus(); });
+  $('#catX').addEventListener('click', function () { $('#catModal').classList.remove('open'); });
+  $('#catQ').addEventListener('input', pintarCat);
+  $('#catList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-p]'); if (!b) return; var p = CAT[+b.dataset.p];
+    MP.resize('../' + p.i, 500).then(function (img) {
+      var vacio = q.items.length === 1 && !q.items[0].concepto && !q.items[0].unit && !q.items[0].img;
+      var it = { img: img, cant: 1, dias: 1, concepto: p.n + (p.r ? ' (' + p.r + ')' : ''), detalle: [p.d, p.k ? 'Marca: ' + p.k : ''].filter(Boolean).join(' '), unit: 0 };
+      if (vacio) q.items[0] = it; else q.items.push(it);
+      pintarItems(); cambio(); $('#catModal').classList.remove('open'); MP.toast('Agregado: ' + p.n);
+    });
+  });
+
+  /* ----- vista previa ----- */
+  function render() {
+    var dias = q.verDias !== '0', firma = MP.get('firma', '');
+    var hasta = q.fecha ? MP.fechaLarga(MP.sumarDias(q.fecha, MP.num(q.validez) || 30)) : '';
+    $('#doc').innerHTML =
+      '<div class="d-head"><img src="' + (logo || '../logo.svg') + '" alt=""><div class="t"><h1>Cotización</h1><div style="font-size:13px;opacity:.85;margin-top:6px">Artículos promocionales · Material POP · Kits corporativos</div></div>' +
+      '<div class="meta"><b>' + esc(q.numero) + '</b><br>' + esc(MP.fechaLarga(q.fecha)) + '<br>Válida hasta: ' + esc(hasta) + '</div></div>' +
+      '<div class="d-body">' +
+      '<div class="client"><span class="k" style="grid-column:1/-1">Señores</span><span class="name">' + esc(q.cliente || 'Nombre del cliente') + '</span>' +
+      (q.nit ? '<span><span class="k">NIT / CC</span><br>' + esc(q.nit) + '</span>' : '') + (q.contacto ? '<span><span class="k">Contacto</span><br>' + esc(q.contacto) + '</span>' : '') +
+      (q.correo ? '<span><span class="k">Correo</span><br>' + esc(q.correo) + '</span>' : '') + (q.ciudad ? '<span><span class="k">Ciudad</span><br>' + esc(q.ciudad) + '</span>' : '') + '</div>' +
+      '<table><thead><tr><th style="width:62px">Cant.</th>' + (dias ? '<th style="width:52px">Días</th>' : '') + '<th>Concepto</th><th style="width:96px">Vr. unitario</th><th style="width:104px">Vr. total</th><th style="width:112px">Imagen</th></tr></thead><tbody>' +
+      q.items.map(function (it) {
+        return '<tr><td><b>' + esc(it.cant) + '</b></td>' + (dias ? '<td>' + esc(it.dias) + '</td>' : '') +
+          '<td class="c"><b>' + esc(it.concepto) + '</b>' + esc(it.detalle) + '</td><td class="n">' + MP.money(it.unit) + '</td><td class="n"><b>' + MP.money(MP.num(it.cant) * MP.num(it.unit)) + '</b></td>' +
+          '<td class="im">' + (it.img ? '<img src="' + it.img + '" alt="">' : '') + '</td></tr>';
+      }).join('') + '</tbody></table>' +
+      '<div class="totals"><div><span>Valor total</span><b>' + MP.money(total()) + '</b></div></div>' +
+      '<div class="cond"><h4>Condiciones</h4>' + esc(q.condiciones) + '\n\nEsta cotización tiene una validez de ' + esc(q.validez) + ' días' + (hasta ? ' (hasta el ' + esc(hasta) + ')' : '') + '. Después de este tiempo deberá solicitar una nueva cotización y estará sujeta a variación de precios.</div>' +
+      '<div class="sign">' + (q.conFirma === '1' && firma ? '<img src="' + firma + '" alt="">' : '') + '<div class="line"><b>' + esc(q.asesor) + '</b><br><span>' + esc(q.cargo) + ' · Magenta POP</span></div></div>' +
+      '</div><div class="d-foot"><span><b>WhatsApp</b> ' + C.whatsapp + '</span><span><b>Correo</b> ' + C.correo + '</span><span><b>IG</b> ' + C.instagram + '</span><span>' + C.web + '</span></div>';
+    ajustar && ajustar();
+  }
+  var ajustar = null, tRender;
+  function cambio() { MP.set('borrador-cot', q); clearTimeout(tRender); tRender = setTimeout(render, 120); }
+
+  /* ----- historial ----- */
+  function hist() { return MP.get('cotizaciones', []); }
+  function pintarHist() {
+    $('#hist').innerHTML = '<option value="">— Abrir una cotización guardada —</option>' + hist().map(function (h) {
+      return '<option value="' + h.id + '"' + (h.id === q.id ? ' selected' : '') + '>' + esc(h.numero + ' · ' + (h.cliente || 'Sin cliente') + ' · ' + MP.money(h.total)) + '</option>';
+    }).join('');
+  }
+  function cargar(data) { q = data; pintarCampos(); pintarItems(); render(); MP.set('borrador-cot', q); pintarHist(); }
+  $('#hist').addEventListener('change', function () { var h = hist().filter(function (x) { return x.id === this.value; }, this)[0]; if (h) cargar(JSON.parse(JSON.stringify(h.data))); });
+  $('#bGuardar').addEventListener('click', function () {
+    var list = hist(), nuevo = !q.id;
+    if (nuevo) { q.id = 'c' + Date.now(); MP.set('consec-cot', MP.get('consec-cot', 0) + 1); }
+    var rec = { id: q.id, numero: q.numero, cliente: q.cliente, total: total(), data: q };
+    var i = list.findIndex(function (x) { return x.id === q.id; }); if (i > -1) list[i] = rec; else list.unshift(rec);
+    if (MP.set('cotizaciones', list)) { MP.toast('Cotización guardada'); MP.set('borrador-cot', q); pintarHist(); }
+  });
+  $('#bNueva').addEventListener('click', function () { if (confirm('¿Empezar una cotización nueva? Lo que no hayas guardado se pierde.')) cargar(nueva()); });
+  $('#bDuplicar').addEventListener('click', function () { var c = JSON.parse(JSON.stringify(q)); c.id = ''; c.numero = consecutivo(); c.fecha = MP.hoy(); cargar(c); MP.toast('Copia creada: recuerda guardarla'); });
+  $('#bBorrar').addEventListener('click', function () {
+    if (!q.id) return MP.toast('Esta cotización no está guardada');
+    if (!confirm('¿Borrar la cotización ' + q.numero + '?')) return;
+    MP.set('cotizaciones', hist().filter(function (x) { return x.id !== q.id; })); cargar(nueva());
+  });
+
+  /* ----- PDF y correo ----- */
+  function nombrePdf() { return 'Cotizacion-' + MP.slug(q.numero) + (q.cliente ? '-' + MP.slug(q.cliente) : '') + '.pdf'; }
+  function conPdf(btn, fn) {
+    btn.disabled = true; var t = btn.textContent; btn.textContent = 'Generando…';
+    render(); MP.pdf($('#doc'), nombrePdf()).then(fn).catch(function (e) { console.error(e); MP.toast('No se pudo generar el PDF'); })
+      .then(function () { btn.disabled = false; btn.textContent = t; });
+  }
+  $('#bPdf').addEventListener('click', function () { conPdf(this, function (b) { MP.descargar(b, nombrePdf()); }); });
+  $('#bMail').addEventListener('click', function () {
+    conPdf(this, function (b) {
+      var cuerpo = 'Hola' + (q.contacto ? ' ' + q.contacto : '') + ',\n\nTe compartimos la cotización ' + q.numero + ' de Magenta POP por un valor total de ' + MP.money(total()) + '.\n\nQuedamos atentos a tus comentarios.\n\n' + q.asesor + '\n' + q.cargo + ' · Magenta POP\nWhatsApp ' + C.whatsapp;
+      return MP.enviarPorCorreo(b, nombrePdf(), q.correo, 'Cotización ' + q.numero + ' · Magenta POP', cuerpo);
+    });
+  });
+
+  /* ----- Excel ----- */
+  function b64(dataUrl) { return dataUrl.split(',')[1]; }
+  $('#bXls').addEventListener('click', function () {
+    var btn = this; btn.disabled = true;
+    var wb = new ExcelJS.Workbook(), ws = wb.addWorksheet('Cotización', { pageSetup: { paperSize: 9, orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0 } });
+    ws.columns = [{ width: 11 }, { width: 8 }, { width: 50 }, { width: 15 }, { width: 16 }, { width: 22 }];
+    var MAG = 'FFFF0068', PUR = 'FF6B2B85', thin = { style: 'thin', color: { argb: 'FF6B2B85' } }, box = { top: thin, left: thin, bottom: thin, right: thin };
+    ws.mergeCells('A1:E4'); var t = ws.getCell('A1'); t.value = 'COTIZACIÓN ' + q.numero; t.font = { name: 'Arial', size: 20, bold: true, color: { argb: 'FFFFFFFF' } }; t.alignment = { vertical: 'middle', horizontal: 'center' };
+    t.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: PUR } };
+    ws.mergeCells('F1:F4'); ws.getCell('F1').fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: PUR } };
+    for (var r = 1; r <= 4; r++) ws.getRow(r).height = 22;
+    var info = [['Señores:', q.cliente], ['NIT / CC:', q.nit], ['Contacto:', q.contacto], ['Correo:', q.correo], ['Ciudad:', q.ciudad], ['Fecha:', MP.fechaLarga(q.fecha)], ['Validez:', q.validez + ' días']];
+    info.forEach(function (p, i) { var row = ws.getRow(6 + i); row.getCell(1).value = p[0]; row.getCell(1).font = { bold: true, color: { argb: MAG } }; ws.mergeCells(6 + i, 2, 6 + i, 6); row.getCell(2).value = p[1] || ''; row.getCell(2).font = { bold: i === 0, size: i === 0 ? 13 : 11 }; });
+    var H = 14, head = ws.getRow(H);
+    head.values = ['CANTIDAD', 'No. DÍAS', 'CONCEPTO', 'VR. UNITARIO', 'VR. TOTAL', 'IMAGEN'];
+    head.eachCell(function (c) { c.font = { bold: true, color: { argb: 'FFFFFFFF' } }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: PUR } }; c.alignment = { horizontal: 'center', vertical: 'middle' }; c.border = box; });
+    head.height = 22;
+    var jobs = [];
+    q.items.forEach(function (it, i) {
+      var rn = H + 1 + i, row = ws.getRow(rn);
+      row.values = [MP.num(it.cant), MP.num(it.dias), it.concepto + (it.detalle ? '\n' + it.detalle : ''), MP.num(it.unit), { formula: 'A' + rn + '*D' + rn }, ''];
+      row.height = 80;
+      row.eachCell({ includeEmpty: true }, function (c, col) { c.border = box; c.alignment = { vertical: 'middle', horizontal: col === 3 ? 'left' : 'center', wrapText: true }; if (col === 4 || col === 5) { c.numFmt = '"$" #,##0'; c.alignment.horizontal = 'right'; } });
+      if (it.img) jobs.push(MP.resize(it.img, 300).then(function (d) { var id = wb.addImage({ base64: b64(d), extension: 'jpeg' }); ws.addImage(id, { tl: { col: 5.1, row: rn - 1 + 0.08 }, ext: { width: 140, height: 98 }, editAs: 'oneCell' }); }));
+    });
+    var last = H + q.items.length, tr = ws.getRow(last + 2);
+    tr.getCell(4).value = 'VALOR TOTAL'; tr.getCell(4).font = { bold: true, color: { argb: 'FFFFFFFF' } }; tr.getCell(4).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: MAG } };
+    tr.getCell(5).value = { formula: 'SUM(E' + (H + 1) + ':E' + last + ')' }; tr.getCell(5).numFmt = '"$" #,##0'; tr.getCell(5).font = { bold: true, size: 13 };
+    [4, 5].forEach(function (c) { tr.getCell(c).border = box; tr.getCell(c).alignment = { vertical: 'middle', horizontal: 'center' }; }); tr.height = 24;
+    var cr = last + 4; ws.mergeCells(cr, 1, cr + 3, 6); var cc = ws.getCell(cr, 1); cc.value = q.condiciones; cc.alignment = { wrapText: true, vertical: 'top' }; cc.border = box;
+    var vr = cr + 5; ws.mergeCells(vr, 1, vr, 6); ws.getCell(vr, 1).value = 'Esta cotización tiene una validez de ' + q.validez + ' días. Después de este tiempo deberá solicitar una nueva cotización y estará sujeta a variación de precios.'; ws.getCell(vr, 1).font = { bold: true, size: 10 }; ws.getCell(vr, 1).alignment = { wrapText: true };
+    ws.getRow(vr).height = 30;
+    ws.getCell(vr + 3, 1).value = q.asesor; ws.getCell(vr + 4, 1).value = q.cargo; ws.getCell(vr + 4, 1).font = { bold: true };
+    ws.getCell(vr + 6, 1).value = 'WhatsApp ' + C.whatsapp + ' · ' + C.correo + ' · ' + C.instagram; ws.getCell(vr + 6, 1).font = { color: { argb: PUR }, size: 9 };
+    var dat = wb.addWorksheet('datos', { state: 'hidden' });
+    ['numero', 'fecha', 'validez', 'cliente', 'nit', 'contacto', 'correo', 'ciudad', 'asesor', 'cargo', 'condiciones', 'verDias'].forEach(function (k, i) { dat.getCell(i + 1, 1).value = k; dat.getCell(i + 1, 2).value = String(q[k] == null ? '' : q[k]); });
+    jobs.push(MP.logoPNG().then(function (d) { var id = wb.addImage({ base64: b64(d), extension: 'png' }); ws.addImage(id, { tl: { col: 5.25, row: 0.15 }, ext: { width: 96, height: 96 } }); }));
+    Promise.all(jobs).then(function () { return wb.xlsx.writeBuffer(); }).then(function (buf) {
+      MP.descargar(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), nombrePdf().replace(/\.pdf$/, '.xlsx'));
+    }).catch(function (e) { console.error(e); MP.toast('No se pudo crear el Excel'); }).then(function () { btn.disabled = false; });
+  });
+
+  $('#fXls').addEventListener('change', function () {
+    var f = this.files[0]; if (!f) return; this.value = '';
+    f.arrayBuffer().then(function (buf) { var wb = new ExcelJS.Workbook(); return wb.xlsx.load(buf).then(function () { return wb; }); }).then(function (wb) {
+      var ws = wb.worksheets.filter(function (w) { return w.state !== 'hidden' && w.name !== 'datos'; })[0];
+      var txt = function (c) { var v = c.value; if (v == null) return ''; if (typeof v === 'object') { if (v.richText) return v.richText.map(function (r) { return r.text; }).join(''); if ('result' in v) return v.result; if (v.text) return v.text; } return v; };
+      var nq = nueva(), headRow = 0, cols = {};
+      ws.eachRow(function (row, rn) {
+        row.eachCell(function (c, cn) {
+          var s = String(txt(c)).toUpperCase().trim();
+          if (/^SEÑORES/.test(s)) { var nx = String(txt(row.getCell(cn + 1)) || txt(ws.getRow(rn + 1).getCell(cn)) || '').trim(); if (nx) nq.cliente = nx; }
+          if (!headRow && s.indexOf('CANTIDAD') === 0) { headRow = rn; }
+          if (headRow === rn) { if (/CANTIDAD/.test(s)) cols.cant = cn; else if (/D[IÍ]A/.test(s)) cols.dias = cn; else if (/CONCEPTO|PRODUCTO/.test(s)) cols.concepto = cn; else if (/UNITARIO/.test(s)) cols.unit = cn; else if (/IMAGEN/.test(s)) cols.img = cn; }
+        });
+      });
+      if (!headRow || !cols.concepto) throw new Error('No encontré la tabla (columnas CANTIDAD y CONCEPTO).');
+      var items = [], rowsIdx = {};
+      for (var r = headRow + 1; r <= ws.rowCount; r++) {
+        var row = ws.getRow(r), con = String(txt(row.getCell(cols.concepto)) || '').trim();
+        if (!con) { if (items.length) break; else continue; }
+        if (/VALOR TOTAL/i.test(con)) break;
+        var lines = con.split(/\n/);
+        rowsIdx[r] = items.length;
+        items.push({ img: '', cant: MP.num(txt(row.getCell(cols.cant || 1))) || 1, dias: cols.dias ? MP.num(txt(row.getCell(cols.dias))) : '', concepto: lines[0], detalle: lines.slice(1).join(' '), unit: cols.unit ? MP.num(txt(row.getCell(cols.unit))) : 0 });
+      }
+      var jobs = ws.getImages().map(function (im) {
+        var rn = Math.floor(im.range.tl.nativeRow != null ? im.range.tl.nativeRow : im.range.tl.row) + 1, idx = rowsIdx[rn];
+        if (idx == null) return null; var media = wb.getImage(+im.imageId), ext = media.extension || 'png';
+        var bin = ''; var bytes = new Uint8Array(media.buffer); for (var k = 0; k < bytes.length; k++) bin += String.fromCharCode(bytes[k]);
+        return MP.resize('data:image/' + ext + ';base64,' + btoa(bin), 500).then(function (d) { items[idx].img = d; });
+      }).filter(Boolean);
+      var dat = wb.getWorksheet('datos');
+      if (dat) dat.eachRow(function (row) { var k = String(txt(row.getCell(1))); if (k in nq) nq[k] = String(txt(row.getCell(2))); });
+      return Promise.all(jobs).then(function () { nq.items = items.length ? items : nq.items; cargar(nq); MP.toast('Excel importado: ' + items.length + ' productos'); });
+    }).catch(function (e) { console.error(e); alert('No se pudo leer el Excel. ' + (e.message || '')); });
+  });
+
+  /* ----- inicio ----- */
+  q = MP.get('borrador-cot', null) || nueva();
+  pintarCampos(); pintarItems(); pintarHist();
+  ajustar = MP.ajustarVista($('#doc'), $('#vista'));
+  render();
+  MP.logoPNG().then(function (d) { logo = d; render(); });
+})();
+</script>
+</body>
+</html>
