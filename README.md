@@ -32,3 +32,8 @@ python3 -m http.server 8000
 ## Magenta Lab
 
 Sección de servicios creativos (diseño web, redes, contenido, diseño gráfico, branding, video, motion y estrategia) con su propio color turquesa (`--lab` en el CSS). Los planes no tienen precio: los botones abren WhatsApp.
+
+## Catálogo en PDF
+
+- `catalogo-magenta-pop.pdf`: catálogo completo (portada, quiénes somos, clientes, trabajos, productos por categoría, material POP, Magenta Lab y contacto). El botón "Descargar catálogo PDF" de la página lo enlaza.
+- Para regenerarlo después de cambiar productos, fotos o datos de contacto: `node tools/generar-catalogo.js` (necesita Node y Playwright). Los estilos están en `tools/catalogo.css`.
